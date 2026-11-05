@@ -12,6 +12,7 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.537",
+    "@vercel/analytics": "^2.0.1",
     "firebase": "^13.1.0",
     "firebase-admin": "^14.5.0",
     "next": "16.4.2",

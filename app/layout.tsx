@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import Footer from "./components/Footer";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -27,7 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}
-        <Footer /></body>
+        <Footer /><Analytics />
+      </body>
     </html>
   );
 }
