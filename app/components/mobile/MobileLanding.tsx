@@ -11,7 +11,7 @@ import { site } from "../../site";
 const ACCENT = "#a855f7";
 
 const STORY =
-  "Hours of sparring footage sit on your phone, unwatched. Meanwhile the same mistakes follow you from one round to the next. It's time to fight smarter.";
+  "Your footage already holds the answers. Fight IQ breaks down every round so you stop repeating mistakes. Time to fight smarter.";
 
 
 const STATS = [
@@ -97,27 +97,9 @@ export default function MobileLanding() {
             <NotifyButton />
           </div>
           <p className="mt-4 text-sm uppercase tracking-[0.2em] text-white/50">Coming soon to iPhone</p>
-          <a href="#m-trailer" className="mt-14 inline-flex flex-col items-center gap-2 text-lg text-white/80">
-            Watch our launch video
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
         </div>
       </section>
 
-      {/* Launch video */}
-      <section id="m-trailer" className="scroll-mt-28 px-4 pb-4">
-        <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[28px] border border-white/10 bg-black md:max-w-4xl">
-          <video
-            className="block aspect-video w-full bg-black"
-            src="/launch-video-v2.mp4#t=0.1"
-            controls
-            playsInline
-            preload="metadata"
-          />
-        </div>
-      </section>
 
       {/* Scroll-highlighted statement */}
       <ScrollWords text={STORY} />
