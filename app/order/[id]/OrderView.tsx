@@ -6,6 +6,7 @@ import { OpponentReport, SparringReport, toOpponentData, toSparringData, type Re
 import GetReportButton from "../../components/GetReportButton";
 import type { PublicOrder } from "../../lib/orders";
 import { site } from "../../site";
+import { REPORT_PRICE } from "../../pricing";
 
 const LABELS: Record<string, string> = { sparring: "Sparring Analysis", opponent: "Opponent Scanner" };
 
@@ -111,6 +112,11 @@ export default function OrderView({ initial }: { initial: PublicOrder }) {
           {`Your clip is in. Get your ${label} and the analysis starts straight after payment.`}
         </p>
         <div className="mt-10 rounded-[2rem] border border-white/10 bg-[#0a0810] p-6">
+          <div className="mb-6 text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">{label}</p>
+            <p className="mt-2 text-5xl font-semibold tracking-tight">{REPORT_PRICE}</p>
+            <p className="mt-1 text-sm text-white/50">One-time payment for this report</p>
+          </div>
           <GetReportButton orderId={order.id} />
           <p className="mt-4 text-sm leading-relaxed text-white/45">
             {"If you don't continue, the footage is deleted automatically within 24 hours."}

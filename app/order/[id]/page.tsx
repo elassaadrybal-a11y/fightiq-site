@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import MobileHeader from "../../components/mobile/MobileHeader";
 import { db } from "../../lib/firebaseAdmin";
@@ -30,6 +31,7 @@ async function OrderContent({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection(); // always run on request, never prerendered
   const { id } = await params;
   const sp = await searchParams;
   const sessionId = typeof sp.session_id === "string" ? sp.session_id : "";
