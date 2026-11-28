@@ -25,12 +25,12 @@ export default function ContactPage() {
                   Touch<Dot />
                 </D>
               </h1>
-              <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-white/60">
+              <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
                 {"Questions, feedback or launch updates. Send us a message and we'll get back to you by email."}
               </p>
-              <div className="mt-10 max-w-xs border-t border-white/12 pt-5">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/45">Or email us directly</p>
-                <a href={`mailto:${site.contactEmail}`} className="mt-2 inline-block break-all text-[1rem] text-white/85 underline-offset-4 hover:underline">
+              <div className="mt-10 max-w-xs border-t border-[#7C3AED]/17 pt-5">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/45">Or email us directly</p>
+                <a href={`mailto:${site.contactEmail}`} className="mt-2 inline-block break-all text-[1rem] text-[#7C3AED] underline-offset-4 hover:underline">
                   {site.contactEmail}
                 </a>
               </div>

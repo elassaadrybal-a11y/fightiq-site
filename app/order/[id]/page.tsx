@@ -24,7 +24,7 @@ function NotFound() {
           Found<Dot />
         </D>
       </h1>
-      <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-white/60">This link doesn&apos;t match an order.</p>
+      <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">This link doesn&apos;t match an order.</p>
       <Link href="/products" className="hm-btn mt-8">
         Back to products
       </Link>
@@ -91,7 +91,7 @@ export default function OrderPage({
       <main className={`${display.variable} ${sans.variable} ${mono.variable}`}>
         <PageShell>
           <div className="mx-auto max-w-[1240px] px-6 pb-24 pt-36 md:px-12 md:pb-32 md:pt-44">
-            <Suspense fallback={<p className="text-lg text-white/60">Loading your order...</p>}>
+            <Suspense fallback={<p className="text-lg text-[#2a1f45]/60">Loading your order...</p>}>
               <OrderContent params={params} searchParams={searchParams} />
             </Suspense>
           </div>

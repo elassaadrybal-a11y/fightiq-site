@@ -42,6 +42,11 @@ const BELTS: Belt[] = [
 
 /* ---------------- shapes ---------------- */
 
+// Rounded sine/cosine: the server and the browser compute these slightly
+// differently in the last decimals, which React flags as a mismatch.
+const cos = (a: number) => Math.round(Math.cos(a) * 1e6) / 1e6;
+const sin = (a: number) => Math.round(Math.sin(a) * 1e6) / 1e6;
+
 const CX = 120;
 const CY = 80;
 
@@ -63,7 +68,7 @@ function platePath(p: Plate): string {
       const pts: [number, number][] = [];
       for (let i = 0; i < 6; i++) {
         const a = -Math.PI / 2 + (i * Math.PI) / 3;
-        pts.push([CX + Math.cos(a) * 58, CY + Math.sin(a) * 68]);
+        pts.push([CX + cos(a) * 58, CY + sin(a) * 68]);
       }
       return poly(pts);
     }
@@ -71,8 +76,8 @@ function platePath(p: Plate): string {
       const pts: [number, number][] = [];
       for (let i = 0; i < 160; i++) {
         const a = (i / 160) * Math.PI * 2;
-        const r = 1 + 0.06 * Math.cos(a * 14);
-        pts.push([CX + Math.cos(a) * 56 * r, CY + Math.sin(a) * 64 * r]);
+        const r = 1 + 0.06 * cos(a * 14);
+        pts.push([CX + cos(a) * 56 * r, CY + sin(a) * 64 * r]);
       }
       return poly(pts);
     }
@@ -128,8 +133,8 @@ function StoneArt({ kind, fill, rim }: { kind: Stone; fill: string; rim: string 
       const table: [number, number][] = [];
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-        rim8.push([CX + Math.cos(a) * 18, CY + Math.sin(a) * 18]);
-        table.push([CX + Math.cos(a) * 8.5, CY + Math.sin(a) * 8.5]);
+        rim8.push([CX + cos(a) * 18, CY + sin(a) * 18]);
+        table.push([CX + cos(a) * 8.5, CY + sin(a) * 8.5]);
       }
       return (
         <g>
@@ -234,8 +239,8 @@ function Engraving({ kind, light, dark }: { kind: Engrave; light: string; dark: 
           {[-1, 1].map((side) =>
             Array.from({ length: 9 }, (_, i) => {
               const a = Math.PI / 2 + side * (0.45 + i * 0.27);
-              const x = CX + Math.cos(a) * 33;
-              const y = CY + Math.sin(a) * 39;
+              const x = CX + cos(a) * 33;
+              const y = CY + sin(a) * 39;
               const rot = (a * 180) / Math.PI + (side > 0 ? 125 : 55);
               return <ellipse key={`${side}${i}`} cx={x} cy={y} rx={1.7} ry={4.4} transform={`rotate(${rot} ${x} ${y})`} />;
             }),
@@ -247,7 +252,7 @@ function Engraving({ kind, light, dark }: { kind: Engrave; light: string; dark: 
         <g transform={`translate(0 ${dy})`} stroke={c} strokeWidth={0.7}>
           {Array.from({ length: 48 }, (_, i) => {
             const a = (i / 48) * Math.PI * 2;
-            return <line key={i} x1={CX + Math.cos(a) * 26} y1={CY + Math.sin(a) * 30} x2={CX + Math.cos(a) * 46} y2={CY + Math.sin(a) * 54} />;
+            return <line key={i} x1={CX + cos(a) * 26} y1={CY + sin(a) * 30} x2={CX + cos(a) * 46} y2={CY + sin(a) * 54} />;
           })}
         </g>
       ));
@@ -270,8 +275,8 @@ function Engraving({ kind, light, dark }: { kind: Engrave; light: string; dark: 
         <g transform={`translate(0 ${dy})`} fill={c}>
           {Array.from({ length: 10 }, (_, i) => {
             const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
-            const x = CX + Math.cos(a) * 36;
-            const y = CY + Math.sin(a) * 42;
+            const x = CX + cos(a) * 36;
+            const y = CY + sin(a) * 42;
             const s = i % 2 ? 2.2 : 3.4;
             return <path key={i} d={`M${x} ${y - s} L${x + s * 0.3} ${y - s * 0.3} L${x + s} ${y} L${x + s * 0.3} ${y + s * 0.3} L${x} ${y + s} L${x - s * 0.3} ${y + s * 0.3} L${x - s} ${y} L${x - s * 0.3} ${y - s * 0.3} Z`} />;
           })}
@@ -386,7 +391,7 @@ function BeltArt({ belt, delay }: { belt: Belt; delay: number }) {
 
   const studs = Array.from({ length: 14 }, (_, i) => {
     const a = (i / 14) * Math.PI * 2;
-    return { x: CX + Math.cos(a) * 41, y: CY + Math.sin(a) * 48, gem: i % 2 === 1 };
+    return { x: CX + cos(a) * 41, y: CY + sin(a) * 48, gem: i % 2 === 1 };
   });
 
   return (
@@ -515,13 +520,13 @@ function BeltCard({ belt, delay }: { belt: Belt; delay: number }) {
   return (
     <div className="shrink-0 px-3 md:px-4">
       <div
-        className="relative flex aspect-[4/5] w-[54vw] max-w-[250px] flex-col items-center justify-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#05050f] transition-transform duration-300 ease-out hover:scale-[1.05]"
+        className="relative flex aspect-[4/5] w-[54vw] max-w-[250px] flex-col items-center justify-center overflow-hidden rounded-[1.75rem] border border-[#7C3AED]/14 bg-white transition-transform duration-300 ease-out hover:scale-[1.05]"
         style={{ backgroundImage: `radial-gradient(circle at 50% 42%, ${belt.glow}38 0%, transparent 62%)` }}
       >
         <div className="w-[94%] -translate-y-3" style={{ filter: `drop-shadow(0 0 16px ${belt.glow}88)` }}>
           <BeltArt belt={belt} delay={delay} />
         </div>
-        <span className="absolute inset-x-0 bottom-7 text-center text-[0.95rem] text-white/85">{belt.name}</span>
+        <span className="absolute inset-x-0 bottom-7 text-center text-[0.95rem] text-[#7C3AED]">{belt.name}</span>
       </div>
     </div>
   );

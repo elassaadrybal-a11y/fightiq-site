@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #01010D;
-  --foreground: #ecebf1;
+  --background: #F3F2EF;
+  --foreground: #2a1f45;
   --muted: #8d8a99;
   --surface: #121018;
   --border: rgba(255, 255, 255, 0.08);
@@ -23,13 +23,16 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* paper grain: tiny black specks, like the marketing videos */
+  background-image: url("/grain.png");
+  background-size: 160px 160px;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

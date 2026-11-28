@@ -73,27 +73,27 @@ export default function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.025] px-7 py-10">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#88F9C0]/15">
+      <div className="rounded-[1.75rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] px-7 py-10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#7C3AED]/10">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#88F9C0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
         <h2 className="hm-d mt-6 text-[2.6rem]">Message sent</h2>
-        <p className="mt-3 max-w-xs text-white/60">
+        <p className="mt-3 max-w-xs text-[#2a1f45]/60">
           {"Thanks! We'll reply to "}
-          <span className="text-white">{email.trim()}</span>.
+          <span className="text-[#7C3AED]">{email.trim()}</span>.
         </p>
       </div>
     );
   }
 
   const field =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-base text-white placeholder:text-white/30 outline-none transition focus:border-[#a855f7]/70 focus:bg-white/[0.05]";
+    "w-full rounded-2xl border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] px-4 text-base text-[#7C3AED] placeholder:text-[#2a1f45]/30 outline-none transition focus:border-[#a855f7]/70 focus:bg-[#7C3AED]/[0.07]";
 
   return (
     <form
-      className="space-y-5 rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-6 md:p-8"
+      className="space-y-5 rounded-[1.75rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] p-6 md:p-8"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -101,7 +101,7 @@ export default function ContactForm() {
       }}
     >
       <div>
-        <label htmlFor="contact-email" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/55">
+        <label htmlFor="contact-email" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">
           Email
         </label>
         <input
@@ -119,7 +119,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/55">
+        <label htmlFor="contact-message" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">
           Message
         </label>
         <textarea
@@ -141,7 +141,7 @@ export default function ContactForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-red-600">
           {error}
         </p>
       )}
@@ -149,7 +149,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="flex h-13 w-full items-center justify-center rounded-full bg-[#88F9C0] text-[0.9rem] font-bold uppercase tracking-[0.08em] text-[#01010D] transition hover:shadow-[0_10px_30px_-10px_rgba(136,249,192,0.6)] disabled:opacity-60"
+        className="flex h-13 w-full items-center justify-center rounded-full bg-[#7C3AED] text-[0.9rem] font-bold uppercase tracking-[0.08em] text-white transition hover:shadow-[0_10px_30px_-10px_rgba(124,58,237,0.45)] disabled:opacity-60"
       >
         {state === "sending" ? "Sending..." : "Send"}
       </button>

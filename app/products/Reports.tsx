@@ -7,8 +7,8 @@ import { useId, useState, type ReactNode } from "react";
 const STYLES =
   ".fiq-d{font-family:var(--fiq-display),ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.03em}.fiq-s{font-family:var(--fiq-sans),ui-sans-serif,system-ui,sans-serif}.fiq-m{font-family:var(--fiq-mono),ui-monospace,monospace}.fiq-h{font-family:var(--fh-display,var(--fiq-display,sans-serif));font-weight:400;text-transform:uppercase;letter-spacing:-0.005em}";
 
-const CARD = "break-inside-avoid rounded-[1.75rem] border border-white/[0.08] bg-[#0f0e14]";
-const INNER = "rounded-2xl bg-white/[0.04]";
+const CARD = "break-inside-avoid rounded-[1.75rem] border border-[#7C3AED]/[0.12] bg-white";
+const INNER = "rounded-2xl bg-[#7C3AED]/[0.06]";
 const LABEL = "fiq-m text-[11px] uppercase tracking-[0.3em]";
 const PURPLE = "text-[#8b5cf6]";
 
@@ -209,12 +209,12 @@ function ReportFrame({ children, edge = false }: { children: ReactNode; edge?: b
   // edge: full-bleed on phones (like the app), rounded card from small tablets up
   const shape = edge ? "rounded-none border-0 sm:rounded-[2.25rem] sm:border" : "rounded-[2.25rem] border";
   return (
-    <div className={`fiq-s relative overflow-hidden ${shape} border-white/10 bg-[#01010D] px-5 pb-10 pt-10 text-white`}>
+    <div className={`fiq-s relative overflow-hidden ${shape} border-[#7C3AED]/14 bg-transparent px-5 pb-10 pt-10 text-[#7C3AED]`}>
       <style>{STYLES}</style>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80"
-        style={{ background: "radial-gradient(80% 100% at 50% 0%, rgba(168,85,247,0.3), transparent 70%)" }}
+        style={{ background: "radial-gradient(80% 100% at 50% 0%, rgba(168,85,247,0.1), transparent 70%)" }}
       />
       <div className="relative">{children}</div>
     </div>
@@ -234,7 +234,7 @@ function Ring({ value, size, children }: { value: number; size: number; children
             <stop offset="1" stopColor="#be123c" />
           </linearGradient>
         </defs>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(124,58,237,0.1)" strokeWidth="6" />
         <circle
           cx="50"
           cy="50"
@@ -268,7 +268,7 @@ function SectionLabel({ n, label, title, sub }: { n: string; label: string; titl
         <span className="text-[#7c3aed]/60">{n}</span> <span className={PURPLE}>{label}</span>
       </p>
       <h2 className="fiq-h mt-2 text-[2.1rem] leading-[0.95]">{title}</h2>
-      {sub ? <p className="mt-1 text-[15px] text-white/55">{sub}</p> : null}
+      {sub ? <p className="mt-1 text-[15px] text-[#2a1f45]/55">{sub}</p> : null}
     </div>
   );
 }
@@ -277,7 +277,7 @@ function IconBadge({ name, tone = "purple", size = 40 }: { name: IconName; tone?
   return (
     <div
       className={`flex shrink-0 items-center justify-center rounded-full ${
-        tone === "purple" ? "bg-[#7c3aed]/15 text-[#8b5cf6]" : "bg-white/[0.06] text-white"
+        tone === "purple" ? "bg-[#7c3aed]/15 text-[#8b5cf6]" : "bg-[#7C3AED]/[0.07] text-[#7C3AED]"
       }`}
       style={{ width: size, height: size }}
     >
@@ -303,7 +303,7 @@ function RowCards({
   items,
   icon,
   iconClass = PURPLE,
-  border = "border-white/[0.08]",
+  border = "border-[#7C3AED]/[0.12]",
 }: {
   items: string[];
   icon: IconName;
@@ -313,9 +313,9 @@ function RowCards({
   return (
     <div className="space-y-3">
       {items.map((t, i) => (
-        <div key={i} className={`flex break-inside-avoid items-start gap-3 rounded-[1.5rem] border ${border} bg-[#0f0e14] p-5`}>
+        <div key={i} className={`flex break-inside-avoid items-start gap-3 rounded-[1.5rem] border ${border} bg-white p-5`}>
           <Icon name={icon} size={18} className={`mt-0.5 shrink-0 ${iconClass}`} />
-          <p className="text-[15px] leading-relaxed text-white/90">{t}</p>
+          <p className="text-[15px] leading-relaxed text-[#7C3AED]">{t}</p>
         </div>
       ))}
     </div>
@@ -328,10 +328,10 @@ function Bars({ items }: { items: [string, number][] }) {
       {items.map(([name, v], i) => (
         <div key={i}>
           <div className="flex justify-between text-[15px]">
-            <span className="text-white/60">{name}</span>
+            <span className="text-[#2a1f45]/60">{name}</span>
             <span className="fiq-m">{v}%</span>
           </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#7C3AED]/[0.07]">
             <div className="h-full rounded-full bg-linear-to-r from-[#7c3aed] to-[#6d28d9]" style={{ width: `${v}%` }} />
           </div>
         </div>
@@ -342,9 +342,9 @@ function Bars({ items }: { items: [string, number][] }) {
 
 // Same pill buttons as the app. Without onClick/href they render as a static preview.
 const BTN_PRIMARY =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#88F9C0] text-[15px] font-bold uppercase tracking-[0.06em] text-[#01010D]";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#7C3AED] text-[15px] font-bold uppercase tracking-[0.06em] text-white";
 const BTN_SECONDARY =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-full border border-white/15 bg-transparent text-[15px] font-semibold uppercase tracking-[0.06em] text-white";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-full border border-[#7C3AED]/21 bg-transparent text-[15px] font-semibold uppercase tracking-[0.06em] text-[#7C3AED]";
 
 export type ReportAction = { label: string; icon: IconName; onClick?: () => void; href?: string };
 
@@ -620,28 +620,28 @@ export function SparringReport({
 
   return (
     <ReportFrame edge={edge}>
-      <span className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#88F9C0] shadow-[0_0_10px_rgba(136,249,192,0.8)]" />
-        <span className={`${LABEL} text-white/70`}>AI Analysis Complete</span>
+      <span className="inline-flex items-center gap-3 rounded-full border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] px-4 py-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#7C3AED] shadow-[0_0_0_3px_rgba(124,58,237,0.18)]" />
+        <span className={`${LABEL} text-[#2a1f45]/70`}>AI Analysis Complete</span>
       </span>
       <h1 className="fiq-h mt-5 text-[3.4rem] leading-[0.9]">Sparring Analysis</h1>
-      <p className={`${LABEL} mt-4 text-white/55`}>{`Technical Sparring \u2022 ${data.date}`}</p>
+      <p className={`${LABEL} mt-4 text-[#2a1f45]/55`}>{`Technical Sparring \u2022 ${data.date}`}</p>
 
       <div className={`${CARD} relative mt-8 overflow-hidden px-6 py-8 text-center`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-48"
-          style={{ background: "radial-gradient(60% 100% at 50% 0%, rgba(124,58,237,0.25), transparent 70%)" }}
+          style={{ background: "radial-gradient(60% 100% at 50% 0%, rgba(124,58,237,0.07), transparent 70%)" }}
         />
         <div className="relative">
           <p className={`${LABEL} text-[#7c3aed]`}>Fight IQ Rating</p>
           <div className="mt-6 flex justify-center">
             <Ring value={data.score} size={176}>
               <span className="fiq-d text-6xl font-bold leading-none">{data.score}</span>
-              <span className="fiq-m mt-2 text-sm tracking-[0.2em] text-white/50">/ 100</span>
+              <span className="fiq-m mt-2 text-sm tracking-[0.2em] text-[#2a1f45]/50">/ 100</span>
             </Ring>
           </div>
-          {data.summary ? <p className="mt-6 text-[15px] leading-relaxed text-white/60">{data.summary}</p> : null}
+          {data.summary ? <p className="mt-6 text-[15px] leading-relaxed text-[#2a1f45]/60">{data.summary}</p> : null}
         </div>
       </div>
 
@@ -649,19 +649,19 @@ export function SparringReport({
         <>
           <SectionNum n={next()} title="Fight Summary" />
           <div className="relative">
-            <div aria-hidden="true" className="absolute bottom-8 left-[19px] top-8 w-px bg-linear-to-b from-[#7c3aed]/60 to-white/10" />
+            <div aria-hidden="true" className="absolute bottom-8 left-[19px] top-8 w-px bg-linear-to-b from-[#7c3aed]/60 to-[#7C3AED]/10" />
             <div className="space-y-4">
               {data.fightSummary.map((t, i) => (
                 <div key={i} className="relative flex break-inside-avoid gap-3">
-                  <div className="relative z-10 mt-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#0f0e14] text-[#8b5cf6]">
+                  <div className="relative z-10 mt-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#7C3AED]/14 bg-white text-[#8b5cf6]">
                     <Icon name={TIMELINE_ICONS[i] ?? "sparkles"} size={18} />
                   </div>
                   <div className={`${CARD} flex-1 p-5`}>
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="fiq-d text-lg font-semibold leading-snug">{t.title}</h3>
-                      <span className="fiq-m pt-1 text-xs text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="fiq-m pt-1 text-xs text-[#2a1f45]/40">{String(i + 1).padStart(2, "0")}</span>
                     </div>
-                    <p className="mt-2 text-[15px] leading-relaxed text-white/55">{t.body}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#2a1f45]/55">{t.body}</p>
                   </div>
                 </div>
               ))}
@@ -689,9 +689,9 @@ export function SparringReport({
           <SectionNum n={next()} title="Recommended Drills" />
           <div className="space-y-3">
             {data.drills.map((d, i) => (
-              <div key={i} className="break-inside-avoid rounded-[1.75rem] border border-white/[0.08] bg-[#17161d] p-5">
+              <div key={i} className="break-inside-avoid rounded-[1.75rem] border border-[#7C3AED]/[0.12] bg-[#faf8ff] p-5">
                 <p className={`${LABEL} text-[#7c3aed]`}>{`Drill ${String(i + 1).padStart(2, "0")}`}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/80">{d}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#2a1f45]/80">{d}</p>
               </div>
             ))}
           </div>
@@ -713,8 +713,8 @@ export function SparringReport({
               return (
                 <div
                   key={i}
-                  className={`break-inside-avoid overflow-hidden rounded-[1.75rem] border bg-[#0f0e14] ${
-                    open ? "border-[#7c3aed]/40" : "border-white/[0.08]"
+                  className={`break-inside-avoid overflow-hidden rounded-[1.75rem] border bg-white ${
+                    open ? "border-[#7c3aed]/40" : "border-[#7C3AED]/[0.12]"
                   }`}
                 >
                   <button
@@ -723,23 +723,23 @@ export function SparringReport({
                     aria-expanded={open}
                     className="flex w-full items-center gap-3 p-5 text-left"
                   >
-                    <span className="fiq-m flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-sm">
+                    <span className="fiq-m flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-[#7C3AED]/14 text-sm">
                       {String(r.round).padStart(2, "0")}
                     </span>
                     <span className="flex-1">
                       <span className="fiq-d block text-lg font-semibold">{`Round ${r.round}`}</span>
-                      {r.summary ? <span className="mt-0.5 block text-sm leading-snug text-white/50">{r.summary}</span> : null}
+                      {r.summary ? <span className="mt-0.5 block text-sm leading-snug text-[#2a1f45]/50">{r.summary}</span> : null}
                     </span>
                     <Icon name={open ? "chevronUp" : "chevronDown"} size={16} className={PURPLE} />
                   </button>
                   {open && rows.length > 0 && (
-                    <div className="space-y-5 border-t border-white/[0.08] p-5">
+                    <div className="space-y-5 border-t border-[#7C3AED]/[0.12] p-5">
                       {rows.map((x) => (
                         <div key={x.label} className="flex gap-3">
                           <IconBadge name={x.icon} tone={x.tone} />
                           <div>
-                            <p className={`${LABEL} text-white/45`}>{x.label}</p>
-                            <p className="mt-1 text-[15px] leading-relaxed text-white/85">{x.text}</p>
+                            <p className={`${LABEL} text-[#2a1f45]/45`}>{x.label}</p>
+                            <p className="mt-1 text-[15px] leading-relaxed text-[#7C3AED]">{x.text}</p>
                           </div>
                         </div>
                       ))}
@@ -760,7 +760,7 @@ export function SparringReport({
               <div key={i} className={`${CARD} p-4`}>
                 <IconBadge name="compass" tone="white" />
                 <h3 className="fiq-d mt-3 text-[15px] font-semibold leading-snug">{t.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/50">{t.body}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#2a1f45]/50">{t.body}</p>
               </div>
             ))}
           </div>
@@ -782,14 +782,14 @@ export function SparringReport({
               <div key={i} className={`${CARD} flex gap-4 p-5`}>
                 <span
                   className={`fiq-m h-fit shrink-0 rounded-full px-3 py-1 text-xs ${
-                    m.severity === "low" ? "bg-white/[0.06] text-white/60" : "bg-[#7c3aed]/15 text-[#8b5cf6]"
+                    m.severity === "low" ? "bg-[#7C3AED]/[0.07] text-[#2a1f45]/60" : "bg-[#7c3aed]/15 text-[#8b5cf6]"
                   }`}
                 >
                   {clock(m.timestampSeconds)}
                 </span>
                 <div>
                   <h3 className="text-[16px] font-medium">{m.label}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-white/50">{m.description}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[#2a1f45]/50">{m.description}</p>
                 </div>
               </div>
             ))}
@@ -1046,26 +1046,26 @@ export function OpponentReport({
         Analysis Complete
       </p>
       <h1 className="fiq-h mt-3 text-[3rem] leading-[0.92]">Opponent Intelligence Report</h1>
-      <p className="mt-2 text-[17px] text-white/55">Complete Tactical Breakdown</p>
+      <p className="mt-2 text-[17px] text-[#2a1f45]/55">Complete Tactical Breakdown</p>
 
       <div className={`${CARD} mt-8 overflow-hidden`}>
         <div className="flex items-center gap-4 p-5">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-[#7c3aed] to-[#5b21b6] shadow-[0_0_30px_rgba(124,58,237,0.4)]">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-[#7c3aed] to-[#5b21b6] text-white shadow-[0_0_30px_rgba(124,58,237,0.4)]">
             <Icon name="skull" size={26} />
           </div>
           <div className="min-w-0">
             <p className="break-words text-xl font-medium">{data.name}</p>
-            <p className="fiq-m mt-1 text-xs tracking-[0.2em] text-white/50">{data.date}</p>
+            <p className="fiq-m mt-1 text-xs tracking-[0.2em] text-[#2a1f45]/50">{data.date}</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 border-t border-white/[0.08]">
+        <div className="grid grid-cols-2 border-t border-[#7C3AED]/[0.12]">
           <div className="py-5 text-center">
             <p className="fiq-d text-2xl font-bold">{data.stance}</p>
-            <p className={`${LABEL} mt-1 text-white/45`}>Stance</p>
+            <p className={`${LABEL} mt-1 text-[#2a1f45]/45`}>Stance</p>
           </div>
-          <div className="border-l border-white/[0.08] py-5 text-center">
+          <div className="border-l border-[#7C3AED]/[0.12] py-5 text-center">
             <p className={`fiq-d text-2xl font-bold ${PURPLE}`}>{`${data.confidence}%`}</p>
-            <p className={`${LABEL} mt-1 text-white/45`}>Confidence</p>
+            <p className={`${LABEL} mt-1 text-[#2a1f45]/45`}>Confidence</p>
           </div>
         </div>
       </div>
@@ -1075,12 +1075,12 @@ export function OpponentReport({
           <SectionLabel n={next()} label="Executive" title="Executive Summary" />
           <div className={`${CARD} p-5`}>
             {data.style ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0a090e] p-4">
-                <p className={`${LABEL} text-white/45`}>Style</p>
+              <div className="rounded-2xl border border-[#7C3AED]/[0.12] bg-[#faf8ff] p-4">
+                <p className={`${LABEL} text-[#2a1f45]/45`}>Style</p>
                 <p className="mt-1 text-[17px]">{data.style}</p>
               </div>
             ) : null}
-            {data.summary ? <p className="mt-5 text-[15px] leading-relaxed text-white/55">{data.summary}</p> : null}
+            {data.summary ? <p className="mt-5 text-[15px] leading-relaxed text-[#2a1f45]/55">{data.summary}</p> : null}
           </div>
         </>
       )}
@@ -1098,7 +1098,7 @@ export function OpponentReport({
                   <Icon name="shieldAlert" size={20} className={`shrink-0 ${PURPLE}`} />
                   <h3 className="text-[17px] font-medium">{s.title}</h3>
                 </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/55">{s.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#2a1f45]/55">{s.body}</p>
               </div>
             ))}
           </div>
@@ -1131,9 +1131,9 @@ export function OpponentReport({
           <SectionLabel n={next()} label="Defense" title="Defensive Habits" />
           <div className="grid grid-cols-2 gap-3">
             {data.defensiveHabits.map((d, i) => (
-              <div key={i} className="break-inside-avoid rounded-[1.5rem] border border-white/[0.08] bg-[#0f0e14] p-4">
-                <Icon name="shieldCheck" size={18} className="text-white/50" />
-                <p className="mt-2 text-sm leading-relaxed text-white/90">{d}</p>
+              <div key={i} className="break-inside-avoid rounded-[1.5rem] border border-[#7C3AED]/[0.12] bg-white p-4">
+                <Icon name="shieldCheck" size={18} className="text-[#2a1f45]/50" />
+                <p className="mt-2 text-sm leading-relaxed text-[#7C3AED]">{d}</p>
               </div>
             ))}
           </div>
@@ -1164,7 +1164,7 @@ export function OpponentReport({
                 {c.steps.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {c.steps.map((s, j) => (
-                      <span key={j} className="fiq-m rounded-full border border-white/15 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/80">
+                      <span key={j} className="fiq-m rounded-full border border-[#7C3AED]/21 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[#2a1f45]/80">
                         {`${j + 1}. ${s}`}
                       </span>
                     ))}
@@ -1172,7 +1172,7 @@ export function OpponentReport({
                 )}
                 {c.situation ? (
                   <div className={`${INNER} mt-4 p-4`}>
-                    <p className={`${LABEL} text-white/45`}>Best Situation</p>
+                    <p className={`${LABEL} text-[#2a1f45]/45`}>Best Situation</p>
                     <p className="mt-1 text-[15px]">{c.situation}</p>
                   </div>
                 ) : null}
@@ -1207,9 +1207,9 @@ export function OpponentReport({
                     </span>
                     <span className="flex-1">
                       <span className="block text-[17px] font-medium">{p.title}</span>
-                      <span className="block text-[15px] text-white/50">{p.sub}</span>
+                      <span className="block text-[15px] text-[#2a1f45]/50">{p.sub}</span>
                     </span>
-                    <Icon name={isOpen ? "chevronUp" : "chevronDown"} size={18} className="text-white/60" />
+                    <Icon name={isOpen ? "chevronUp" : "chevronDown"} size={18} className="text-[#2a1f45]/60" />
                   </button>
                   {isOpen && (
                     <div className="space-y-3 px-5 pb-5">
@@ -1238,7 +1238,7 @@ export function OpponentReport({
                   <IconBadge name="hand" />
                   <h3 className="text-[17px] font-medium">{c.title}</h3>
                 </div>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/55">{c.body}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#2a1f45]/55">{c.body}</p>
               </div>
             ))}
           </div>
@@ -1269,15 +1269,15 @@ export function OpponentReport({
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <div className={`${INNER} p-3`}>
-                    <p className={`${LABEL} text-white/45`}>Duration</p>
+                    <p className={`${LABEL} text-[#2a1f45]/45`}>Duration</p>
                     <p className="mt-1 text-[15px]">{d.duration || "\u2014"}</p>
                   </div>
                   <div className={`${INNER} p-3`}>
-                    <p className={`${LABEL} text-white/45`}>Equipment</p>
+                    <p className={`${LABEL} text-[#2a1f45]/45`}>Equipment</p>
                     <p className="mt-1 text-[15px]">{d.equipment || "\u2014"}</p>
                   </div>
                 </div>
-                {d.reason ? <p className="mt-4 text-[15px] leading-relaxed text-white/55">{d.reason}</p> : null}
+                {d.reason ? <p className="mt-4 text-[15px] leading-relaxed text-[#2a1f45]/55">{d.reason}</p> : null}
               </div>
             ))}
           </div>
@@ -1287,7 +1287,7 @@ export function OpponentReport({
       {data.gamePlanA.length > 0 && (
         <>
           <SectionLabel n={next()} label="Victory" title="Win Conditions" />
-          <div className="break-inside-avoid rounded-[1.75rem] border border-[#7c3aed]/20 bg-[#0f0e14] p-5">
+          <div className="break-inside-avoid rounded-[1.75rem] border border-[#7c3aed]/20 bg-white p-5">
             <div className="flex items-center gap-3">
               <Icon name="trophy" size={20} className={PURPLE} />
               <h3 className="text-[17px] font-medium">Must Happen</h3>
@@ -1315,9 +1315,9 @@ export function OpponentReport({
       <div className={`${CARD} flex items-center gap-5 p-5`}>
         <Ring value={data.confidence} size={112}>
           <span className="fiq-d text-3xl font-bold leading-none">{data.confidence}</span>
-          <span className="fiq-m mt-1 text-[10px] tracking-[0.25em] text-white/50">OVERALL</span>
+          <span className="fiq-m mt-1 text-[10px] tracking-[0.25em] text-[#2a1f45]/50">OVERALL</span>
         </Ring>
-        <p className="text-sm leading-relaxed text-white/55">
+        <p className="text-sm leading-relaxed text-[#2a1f45]/55">
           Confidence reflects how much the footage allowed a reliable read. Longer, clearer footage of this opponent improves every metric.
         </p>
       </div>
@@ -1325,10 +1325,10 @@ export function OpponentReport({
       <SectionLabel n={next()} label="Roadmap" title="Future Metrics" />
       <div className="grid grid-cols-2 gap-3">
         {OP_FUTURE.map((f) => (
-          <div key={f} className="break-inside-avoid rounded-[1.5rem] border border-white/[0.08] bg-[#0f0e14] p-4">
+          <div key={f} className="break-inside-avoid rounded-[1.5rem] border border-[#7C3AED]/[0.12] bg-white p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-[15px] leading-snug text-white/75">{f}</p>
-              <Icon name="lock" size={16} className="mt-0.5 shrink-0 text-white/50" />
+              <p className="text-[15px] leading-snug text-[#2a1f45]/75">{f}</p>
+              <Icon name="lock" size={16} className="mt-0.5 shrink-0 text-[#2a1f45]/50" />
             </div>
             <p className={`${LABEL} mt-2 text-[10px] text-[#7c3aed]`}>Coming Soon</p>
           </div>
@@ -1336,7 +1336,7 @@ export function OpponentReport({
       </div>
 
       <ActionButtons actions={actions ?? appActions("Watch Footage")} live={Boolean(actions)} />
-      <p className={`${LABEL} mt-6 flex items-center justify-center gap-2 text-[10px] text-white/50`}>
+      <p className={`${LABEL} mt-6 flex items-center justify-center gap-2 text-[10px] text-[#2a1f45]/50`}>
         <Icon name="sparkles" size={14} className={PURPLE} />
         End of Report · Fight IQ Intelligence
       </p>

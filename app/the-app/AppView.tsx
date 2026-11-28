@@ -82,7 +82,7 @@ export default function AppView() {
               iPhone<Dot />
             </D>
           </h2>
-          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-white/60">
+          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
             {"Leave your email and we'll tell you the day Fight IQ lands on the App Store."}
           </p>
           <div className="mt-8">

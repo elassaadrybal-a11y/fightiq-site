@@ -65,11 +65,11 @@ export default function FeatureRows({ rows = ROWS }: { rows?: FeatureRow[] }) {
                 <Eyebrow>{r.label}</Eyebrow>
                 <h2 className="mt-6">
                   <span className="hm-d block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">{r.big}</span>
-                  <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] text-white/90 md:text-[clamp(3rem,4.8vw,4.8rem)]">
+                  <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] text-[#7C3AED] md:text-[clamp(3rem,4.8vw,4.8rem)]">
                     {r.small}
                   </span>
                 </h2>
-                <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-white/60">{r.body}</p>
+                <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">{r.body}</p>
               </Reveal>
 
               <Reveal className={`relative ${phoneRight ? "md:order-2" : "md:order-1"}`}>

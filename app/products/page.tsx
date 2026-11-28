@@ -12,7 +12,7 @@ export default function ProductsPage() {
   return (
     <>
       <MobileHeader />
-      <main className={`${display.variable} ${sans.variable} ${mono.variable} bg-[#01010D]`}>
+      <main className={`${display.variable} ${sans.variable} ${mono.variable} bg-transparent`}>
         <ProductsView />
       </main>
     </>
