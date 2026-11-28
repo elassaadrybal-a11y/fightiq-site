@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import MobileHeader from "../../components/mobile/MobileHeader";
+import { PageShell } from "../../components/mobile/homeUi";
 import Uploader from "./Uploader";
 
 export const metadata: Metadata = { title: "Upload your footage", robots: { index: false, follow: false } };
@@ -20,15 +21,14 @@ export default function AnalyzePage({ params }: { params: Promise<{ product: str
   return (
     <>
       <MobileHeader />
-      <main className="relative min-h-svh bg-black px-6 pb-20 pt-36 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[60svh]"
-          style={{ background: "radial-gradient(120% 70% at 50% 0%, #a855f744 0%, transparent 72%)" }}
-        />
-        <Suspense fallback={<p className="text-center text-lg text-white/60">Loading...</p>}>
-          <UploaderForProduct params={params} />
-        </Suspense>
+      <main>
+        <PageShell>
+          <div className="mx-auto max-w-[1240px] px-6 pb-24 pt-36 md:px-12 md:pb-32 md:pt-44">
+            <Suspense fallback={<p className="text-lg text-white/60">Loading...</p>}>
+              <UploaderForProduct params={params} />
+            </Suspense>
+          </div>
+        </PageShell>
       </main>
     </>
   );

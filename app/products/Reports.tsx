@@ -5,7 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 /* ---------- Shared styles ---------- */
 
 const STYLES =
-  ".fiq-d{font-family:var(--fiq-display),ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.03em}.fiq-s{font-family:var(--fiq-sans),ui-sans-serif,system-ui,sans-serif}.fiq-m{font-family:var(--fiq-mono),ui-monospace,monospace}";
+  ".fiq-d{font-family:var(--fiq-display),ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.03em}.fiq-s{font-family:var(--fiq-sans),ui-sans-serif,system-ui,sans-serif}.fiq-m{font-family:var(--fiq-mono),ui-monospace,monospace}.fiq-h{font-family:var(--fh-display,var(--fiq-display,sans-serif));font-weight:400;text-transform:uppercase;letter-spacing:-0.005em}";
 
 const CARD = "break-inside-avoid rounded-[1.75rem] border border-white/[0.08] bg-[#0f0e14]";
 const INNER = "rounded-2xl bg-white/[0.04]";
@@ -209,12 +209,12 @@ function ReportFrame({ children, edge = false }: { children: ReactNode; edge?: b
   // edge: full-bleed on phones (like the app), rounded card from small tablets up
   const shape = edge ? "rounded-none border-0 sm:rounded-[2.25rem] sm:border" : "rounded-[2.25rem] border";
   return (
-    <div className={`fiq-s relative overflow-hidden ${shape} border-white/10 bg-[#060509] px-5 pb-10 pt-10 text-white`}>
+    <div className={`fiq-s relative overflow-hidden ${shape} border-white/10 bg-[#01010D] px-5 pb-10 pt-10 text-white`}>
       <style>{STYLES}</style>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80"
-        style={{ background: "radial-gradient(80% 100% at 50% 0%, rgba(124,58,237,0.35), transparent 70%)" }}
+        style={{ background: "radial-gradient(80% 100% at 50% 0%, rgba(168,85,247,0.3), transparent 70%)" }}
       />
       <div className="relative">{children}</div>
     </div>
@@ -256,7 +256,7 @@ function SectionNum({ n, title }: { n: string; title: string }) {
   return (
     <div className="mb-5 mt-12 break-after-avoid">
       <p className={`${LABEL} text-[#7c3aed]`}>{n}</p>
-      <h2 className="fiq-d mt-1 text-[1.9rem] font-bold leading-tight">{title}</h2>
+      <h2 className="fiq-h mt-2 text-[2.4rem] leading-[0.95]">{title}</h2>
     </div>
   );
 }
@@ -267,7 +267,7 @@ function SectionLabel({ n, label, title, sub }: { n: string; label: string; titl
       <p className={LABEL}>
         <span className="text-[#7c3aed]/60">{n}</span> <span className={PURPLE}>{label}</span>
       </p>
-      <h2 className="fiq-d mt-2 text-[1.6rem] font-bold leading-tight">{title}</h2>
+      <h2 className="fiq-h mt-2 text-[2.1rem] leading-[0.95]">{title}</h2>
       {sub ? <p className="mt-1 text-[15px] text-white/55">{sub}</p> : null}
     </div>
   );
@@ -342,9 +342,9 @@ function Bars({ items }: { items: [string, number][] }) {
 
 // Same pill buttons as the app. Without onClick/href they render as a static preview.
 const BTN_PRIMARY =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-linear-to-r from-[#7c3aed] to-[#4c1d95] text-[17px] font-medium text-white shadow-[0_0_40px_rgba(124,58,237,0.35)]";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#88F9C0] text-[15px] font-bold uppercase tracking-[0.06em] text-[#01010D]";
 const BTN_SECONDARY =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-full border border-white/10 bg-[#0f0e14] text-[17px] text-white";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-full border border-white/15 bg-transparent text-[15px] font-semibold uppercase tracking-[0.06em] text-white";
 
 export type ReportAction = { label: string; icon: IconName; onClick?: () => void; href?: string };
 
@@ -621,10 +621,10 @@ export function SparringReport({
   return (
     <ReportFrame edge={edge}>
       <span className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#7c3aed]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#88F9C0] shadow-[0_0_10px_rgba(136,249,192,0.8)]" />
         <span className={`${LABEL} text-white/70`}>AI Analysis Complete</span>
       </span>
-      <h1 className="fiq-d mt-5 text-[2.5rem] font-bold leading-none">Sparring Analysis</h1>
+      <h1 className="fiq-h mt-5 text-[3.4rem] leading-[0.9]">Sparring Analysis</h1>
       <p className={`${LABEL} mt-4 text-white/55`}>{`Technical Sparring \u2022 ${data.date}`}</p>
 
       <div className={`${CARD} relative mt-8 overflow-hidden px-6 py-8 text-center`}>
@@ -1045,7 +1045,7 @@ export function OpponentReport({
         <Icon name="sparkles" size={16} />
         Analysis Complete
       </p>
-      <h1 className="fiq-d mt-3 text-[2.3rem] font-bold leading-[1.05]">Opponent Intelligence Report</h1>
+      <h1 className="fiq-h mt-3 text-[3rem] leading-[0.92]">Opponent Intelligence Report</h1>
       <p className="mt-2 text-[17px] text-white/55">Complete Tactical Breakdown</p>
 
       <div className={`${CARD} mt-8 overflow-hidden`}>

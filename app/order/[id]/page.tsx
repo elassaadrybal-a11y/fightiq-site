@@ -9,15 +9,23 @@ import { isOrderId, publicOrder } from "../../lib/orders";
 import { getStripe } from "../../lib/stripe";
 import OrderView from "./OrderView";
 import { display, mono, sans } from "../../products/fonts";
+import { D, Dot, PageShell, S } from "../../components/mobile/homeUi";
+import { H1_BIG, H1_SMALL } from "../../components/mobile/homeType";
 
 export const metadata: Metadata = { title: "Your order", robots: { index: false, follow: false } };
 
 function NotFound() {
   return (
-    <div className="text-center">
-      <h1 className="text-[clamp(2.2rem,10vw,3.2rem)] font-bold leading-tight tracking-tight">Order not found</h1>
-      <p className="mt-5 text-lg leading-relaxed text-white/70">This link doesn&apos;t match an order.</p>
-      <Link href="/products" className="mt-8 inline-flex h-14 items-center rounded-full bg-white px-8 text-lg font-semibold text-black">
+    <div>
+      <h1 className="leading-[0.9]">
+        <D className={`block ${H1_BIG}`}>Order</D>
+        <S className={H1_SMALL}>not</S>{" "}
+        <D className={H1_BIG}>
+          Found<Dot />
+        </D>
+      </h1>
+      <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-white/60">This link doesn&apos;t match an order.</p>
+      <Link href="/products" className="hm-btn mt-8">
         Back to products
       </Link>
     </div>
@@ -80,17 +88,14 @@ export default function OrderPage({
       <Suspense fallback={null}>
         <MobileHeader />
       </Suspense>
-      <main className={`${display.variable} ${sans.variable} ${mono.variable} relative min-h-svh bg-black px-6 pb-20 pt-36 text-white`}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[60svh]"
-          style={{ background: "radial-gradient(120% 70% at 50% 0%, #a855f744 0%, transparent 72%)" }}
-        />
-        <div className="relative mx-auto max-w-lg">
-          <Suspense fallback={<p className="text-center text-lg text-white/60">Loading your order...</p>}>
-            <OrderContent params={params} searchParams={searchParams} />
-          </Suspense>
-        </div>
+      <main className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+        <PageShell>
+          <div className="mx-auto max-w-[1240px] px-6 pb-24 pt-36 md:px-12 md:pb-32 md:pt-44">
+            <Suspense fallback={<p className="text-lg text-white/60">Loading your order...</p>}>
+              <OrderContent params={params} searchParams={searchParams} />
+            </Suspense>
+          </div>
+        </PageShell>
       </main>
     </>
   );

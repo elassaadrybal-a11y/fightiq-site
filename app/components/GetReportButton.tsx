@@ -26,13 +26,13 @@ export default function GetReportButton({ orderId }: { orderId: string }) {
 
   return (
     <>
-      <label className="mb-5 flex items-start gap-3 text-left text-sm leading-relaxed text-white/65">
+      <label className="mb-5 flex items-start gap-3 text-left text-sm leading-relaxed text-white/60">
         <input
           type="checkbox"
           checked={agreed}
           disabled={state === "loading"}
           onChange={(e) => setAgreed(e.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-[#a855f7]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#88F9C0]"
         />
         <span>
           I agree to the{" "}
@@ -50,7 +50,7 @@ export default function GetReportButton({ orderId }: { orderId: string }) {
         type="button"
         onClick={go}
         disabled={state === "loading" || !agreed}
-        className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-semibold text-black shadow-[0_0_40px_rgba(168,85,247,0.35)] transition disabled:opacity-50"
+        className="flex h-13 w-full items-center justify-center rounded-full bg-[#88F9C0] text-[0.9rem] font-bold uppercase tracking-[0.08em] text-[#01010D] transition hover:shadow-[0_10px_30px_-10px_rgba(136,249,192,0.6)] disabled:opacity-35 disabled:hover:shadow-none"
       >
         {state === "loading" ? "Opening checkout..." : `Get your report \u00b7 ${REPORT_PRICE}`}
       </button>
