@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import MobileHeader from "../components/mobile/MobileHeader";
 import ContactForm from "./ContactForm";
 import { site } from "../site";
+import { D, Dot, Eyebrow, PageShell, Reveal, S } from "../components/mobile/homeUi";
+import { H1_BIG, H1_SMALL } from "../components/mobile/homeType";
 
 export const metadata: Metadata = {
   title: `Contact us | ${site.name}`,
@@ -11,25 +13,33 @@ export default function ContactPage() {
   return (
     <>
       <MobileHeader />
-      <main className="relative min-h-svh overflow-hidden bg-black px-6 pb-20 pt-36 text-white md:pt-44">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[28rem]"
-          style={{ background: "radial-gradient(70% 100% at 50% 0%, rgba(168,85,247,0.28), transparent 70%)" }}
-        />
-        <div className="relative mx-auto max-w-lg">
-          <h1 className="text-center text-[clamp(2.6rem,12vw,3.75rem)] font-bold leading-[1.02] tracking-tight">Contact us</h1>
-          <p className="mx-auto mt-4 max-w-sm text-center text-lg leading-relaxed text-white/65">
-            {"Questions, feedback or launch updates. Send us a message and we'll get back to you by email."}
-          </p>
-          <ContactForm />
-          <p className="mt-8 text-center text-sm text-white/45">
-            Or email us directly at{" "}
-            <a href={`mailto:${site.contactEmail}`} className="text-white/75 underline underline-offset-4">
-              {site.contactEmail}
-            </a>
-          </p>
-        </div>
+      <main>
+        <PageShell>
+          <section className="mx-auto grid max-w-[1240px] gap-12 px-6 pb-24 pt-36 md:grid-cols-[1fr_minmax(0,30rem)] md:gap-20 md:px-12 md:pb-32 md:pt-44">
+            <Reveal>
+              <Eyebrow>Contact</Eyebrow>
+              <h1 className="mt-6 leading-[0.9]">
+                <D className={`block ${H1_BIG}`}>Get</D>
+                <S className={H1_SMALL}>in</S>{" "}
+                <D className={H1_BIG}>
+                  Touch<Dot />
+                </D>
+              </h1>
+              <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-white/60">
+                {"Questions, feedback or launch updates. Send us a message and we'll get back to you by email."}
+              </p>
+              <div className="mt-10 max-w-xs border-t border-white/12 pt-5">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/45">Or email us directly</p>
+                <a href={`mailto:${site.contactEmail}`} className="mt-2 inline-block break-all text-[1rem] text-white/85 underline-offset-4 hover:underline">
+                  {site.contactEmail}
+                </a>
+              </div>
+            </Reveal>
+            <Reveal>
+              <ContactForm />
+            </Reveal>
+          </section>
+        </PageShell>
       </main>
     </>
   );

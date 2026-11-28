@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { site } from "../site";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { OpponentReport, SparringReport } from "./Reports";
 import BuyButton from "./BuyButton";
+import { D, Dot, H1_BIG, H1_SMALL, H2_BIG, H2_SMALL, Eyebrow, PageHero, PageShell, Reveal, S } from "../components/mobile/homeUi";
 
-const ACCENT = "#a855f7";
 const CHECKOUT_OPEN = process.env.NEXT_PUBLIC_CHECKOUT_ENABLED === "true";
 
 type ProductId = "sparring" | "opponent";
@@ -34,52 +34,16 @@ const PRODUCTS: Product[] = [
     title: "Scout your next opponent",
     text: "Upload footage of your next opponent and get a scouting report you can train against.",
     points: ["Tendencies and habits", "Openings to exploit", "A game plan and counters"],
-    glow: "#6366f1",
+    glow: "#7c3aed",
   },
 ];
 
-/* ---------- Shared bits ---------- */
-
-function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${shown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"} ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Chip({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-white/60">
-      {children}
-    </span>
-  );
-}
+/* ---------- Small bits ---------- */
 
 function Check() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
-      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#c084fc" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#88F9C0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -87,14 +51,14 @@ function Check() {
 function ProductIcon({ id }: { id: ProductId }) {
   if (id === "sparring") {
     return (
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="white" strokeWidth="1.8" />
         <path d="M10 9.5v5l4.5-2.5z" fill="white" />
       </svg>
     );
   }
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="7.5" fill="none" stroke="white" strokeWidth="1.8" />
       <circle cx="12" cy="12" r="2.5" fill="white" />
       <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
@@ -107,8 +71,8 @@ function ProductIcon({ id }: { id: ProductId }) {
 function ProductCard({ p, onSample }: { p: Product; onSample: (id: ProductId) => void }) {
   return (
     <div
-      className="relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a0810] p-7"
-      style={{ backgroundImage: `radial-gradient(circle at 50% 0%, ${p.glow}33 0%, transparent 60%)` }}
+      className="relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-7 md:p-9"
+      style={{ backgroundImage: `radial-gradient(70% 55% at 0% 0%, ${p.glow}30 0%, transparent 70%)` }}
     >
       <div
         className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04]"
@@ -116,23 +80,23 @@ function ProductCard({ p, onSample }: { p: Product; onSample: (id: ProductId) =>
       >
         <ProductIcon id={p.id} />
       </div>
-      <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-[#c084fc]">{p.label}</p>
-      <h3 className="mt-2 text-[clamp(1.8rem,8vw,2.2rem)] font-semibold leading-tight tracking-tight">{p.title}</h3>
-      <p className="mt-3 text-base leading-relaxed text-white/65">{p.text}</p>
-      <ul className="mt-6 space-y-3">
+      <p className="mt-7 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/55">{p.label}</p>
+      <h3 className="hm-d mt-3 text-[clamp(2.4rem,11vw,3.4rem)]">{p.title}</h3>
+      <p className="mt-4 text-[1rem] leading-relaxed text-white/60">{p.text}</p>
+      <ul className="mt-6">
         {p.points.map((pt) => (
-          <li key={pt} className="flex items-center gap-3 text-white/85">
+          <li key={pt} className="flex items-center gap-3 border-b border-white/10 py-3 text-[0.98rem] text-white/85">
             <Check />
             {pt}
           </li>
         ))}
       </ul>
-      <div className="mt-8 border-t border-white/10 pt-6">
+      <div className="mt-8">
         <BuyButton product={p.id} />
         <button
           type="button"
           onClick={() => onSample(p.id)}
-          className="mt-3 flex h-12 w-full items-center justify-center rounded-full border border-white/15 text-base font-semibold text-white transition active:bg-white/10"
+          className="mt-3 flex h-13 w-full items-center justify-center rounded-full border border-white/15 text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white/[0.06] active:bg-white/10"
         >
           See a sample report
         </button>
@@ -149,12 +113,8 @@ function ReportPreview({ children }: { children: ReactNode }) {
     <div className="relative">
       <div className={expanded ? "" : "max-h-[1100px] overflow-hidden"}>{children}</div>
       {!expanded && (
-        <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-b from-transparent to-black pb-2">
-          <button
-            type="button"
-            onClick={() => setExpanded(true)}
-            className="flex h-12 items-center rounded-full bg-white px-7 text-base font-semibold text-black"
-          >
+        <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-b from-transparent to-[#01010D] pb-2">
+          <button type="button" onClick={() => setExpanded(true)} className="hm-btn">
             Show the full report
           </button>
         </div>
@@ -174,32 +134,23 @@ export default function ProductsView() {
   };
 
   return (
-    <div className="bg-black text-white">
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 pb-12 pt-36 text-center md:pt-40">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background: `radial-gradient(120% 70% at 50% 0%, ${ACCENT}55 0%, #3b076488 38%, transparent 72%), #000`,
-          }}
-        />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-black" />
-        <div className="relative mx-auto max-w-xl">
-          <Chip>Products</Chip>
-          <h1 className="mt-6 text-[clamp(2.8rem,13vw,4.5rem)] font-bold leading-[0.98] tracking-tight">
-            Try it on your
-            <br />
-            own footage.
-          </h1>
-          <p className="mx-auto mt-6 max-w-sm text-lg leading-relaxed text-white/75">
-            Pick a report, upload your clip and see exactly what Fight IQ finds.
-          </p>
-        </div>
-      </section>
+    <PageShell>
+      <PageHero
+        eyebrow="Products"
+        title={
+          <>
+            <D className={`block ${H1_BIG}`}>Try it</D>
+            <S className={H1_SMALL}>on your own</S>{" "}
+            <D className={H1_BIG}>
+              Footage<Dot />
+            </D>
+          </>
+        }
+        text="Pick a report, upload your clip and see exactly what Fight IQ finds."
+      />
 
       {/* Products */}
-      <section className="mx-auto max-w-5xl px-5 pb-6">
+      <section className="mx-auto max-w-[1240px] px-6 pb-6 md:px-12">
         <div className="grid gap-5 md:grid-cols-2">
           {PRODUCTS.map((p) => (
             <Reveal key={p.id} className="h-full">
@@ -207,23 +158,25 @@ export default function ProductsView() {
             </Reveal>
           ))}
         </div>
-        <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed text-white/45">
+        <p className="mt-6 max-w-md text-sm leading-relaxed text-white/40">
           Reports are generated by AI from your footage. They support your training and do not replace a qualified coach.
         </p>
       </section>
 
       {/* See what you get */}
-      <section id="sample" className="scroll-mt-24 px-5 py-16">
-        <Reveal className="text-center">
-          <Chip>See what you get</Chip>
-          <h2 className="mt-5 text-[clamp(2.2rem,10vw,3rem)] font-semibold leading-tight tracking-tight">The full report</h2>
-          <p className="mx-auto mt-4 max-w-sm text-lg text-white/65">
+      <section id="sample" className="mx-auto max-w-[1240px] scroll-mt-24 px-6 py-20 md:px-12 md:py-28">
+        <Reveal>
+          <Eyebrow>See what you get</Eyebrow>
+          <h2 className="mt-6 leading-[0.9]">
+            <D className={H2_BIG}>The full</D> <S className={H2_SMALL}>report.</S>
+          </h2>
+          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-white/60">
             An example of each report, shown exactly as it appears in the app.
           </p>
         </Reveal>
 
-        <div className="mx-auto mt-10 max-w-xl">
-          <div className="mx-auto flex w-full max-w-sm rounded-full border border-white/10 bg-white/[0.04] p-1" role="tablist">
+        <div className="mt-10 max-w-xl">
+          <div className="flex w-full max-w-sm rounded-full border border-white/10 bg-white/[0.04] p-1" role="tablist">
             {PRODUCTS.map((p) => (
               <button
                 key={p.id}
@@ -231,8 +184,8 @@ export default function ProductsView() {
                 role="tab"
                 aria-selected={tab === p.id}
                 onClick={() => setTab(p.id)}
-                className={`flex-1 rounded-full py-2.5 text-sm font-semibold transition ${
-                  tab === p.id ? "bg-white text-black" : "text-white/60"
+                className={`flex-1 rounded-full py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition ${
+                  tab === p.id ? "bg-[#88F9C0] text-[#01010D]" : "text-white/60"
                 }`}
               >
                 {p.label}
@@ -245,41 +198,41 @@ export default function ProductsView() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="px-6 pb-20 pt-6 text-center">
+      {/* Final call to action */}
+      <section className="relative mx-auto max-w-[1240px] px-6 pb-24 pt-4 md:px-12 md:pb-32">
         <Reveal>
-          <h2 className="text-[clamp(2.4rem,11vw,3.25rem)] font-semibold leading-[1.05] tracking-tight">
-            Ready when you are.
+          <h2 className="leading-[0.9]">
+            <D className={`block ${H2_BIG}`}>Ready</D>
+            <S className={H2_SMALL}>when</S>{" "}
+            <D className={H2_BIG}>
+              You are<Dot />
+            </D>
           </h2>
-          <p className="mx-auto mt-4 max-w-sm text-lg text-white/65">
+          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-white/60">
             {CHECKOUT_OPEN
               ? "Upload your footage, check out, and get your full report. Got a question first? Send us a message."
               : "Got a question about the reports? Send us a message."}
           </p>
-          {CHECKOUT_OPEN && (
-            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <a
-                href="/analyze/sparring"
-                className="inline-flex h-14 w-full max-w-xs items-center justify-center rounded-full bg-white px-8 text-lg font-semibold text-black shadow-[0_0_40px_rgba(168,85,247,0.35)] sm:w-auto"
-              >
-                Analyse my sparring
-              </a>
-              <a
-                href="/analyze/opponent"
-                className="inline-flex h-14 w-full max-w-xs items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-8 text-lg font-semibold text-white sm:w-auto"
-              >
-                Scan an opponent
-              </a>
-            </div>
-          )}
-          <a
-            href="/contact"
-            className={CHECKOUT_OPEN ? "mt-6 inline-block text-base text-white/60 underline underline-offset-4" : "mt-9 inline-flex h-14 items-center rounded-full bg-white px-9 text-lg font-semibold text-black"}
-          >
-            Contact us
-          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            {CHECKOUT_OPEN && (
+              <>
+                <Link href="/analyze/sparring" className="hm-btn">
+                  Analyse my sparring
+                </Link>
+                <Link
+                  href="/analyze/opponent"
+                  className="inline-flex h-13 items-center rounded-full border border-white/15 px-6 text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white/[0.06]"
+                >
+                  Scan an opponent
+                </Link>
+              </>
+            )}
+            <Link href="/contact" className={CHECKOUT_OPEN ? "hm-link ml-2" : "hm-btn"}>
+              Contact us
+            </Link>
+          </div>
         </Reveal>
       </section>
-    </div>
+    </PageShell>
   );
 }

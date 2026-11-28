@@ -73,14 +73,14 @@ export default function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div className="mt-10 rounded-[2rem] border border-white/10 bg-white/[0.04] px-6 py-10 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#a855f7]/15">
-          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#c084fc" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.025] px-7 py-10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#88F9C0]/15">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#88F9C0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <h2 className="mt-5 text-2xl font-semibold">Message sent</h2>
-        <p className="mx-auto mt-3 max-w-xs text-white/65">
+        <h2 className="hm-d mt-6 text-[2.6rem]">Message sent</h2>
+        <p className="mt-3 max-w-xs text-white/60">
           {"Thanks! We'll reply to "}
           <span className="text-white">{email.trim()}</span>.
         </p>
@@ -89,11 +89,11 @@ export default function ContactForm() {
   }
 
   const field =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-base text-white placeholder:text-white/35 outline-none transition focus:border-[#a855f7]/70 focus:bg-white/[0.06]";
+    "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 text-base text-white placeholder:text-white/30 outline-none transition focus:border-[#a855f7]/70 focus:bg-white/[0.05]";
 
   return (
     <form
-      className="mt-10 space-y-4"
+      className="space-y-5 rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-6 md:p-8"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -101,7 +101,7 @@ export default function ContactForm() {
       }}
     >
       <div>
-        <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-white/70">
+        <label htmlFor="contact-email" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/55">
           Email
         </label>
         <input
@@ -119,7 +119,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-white/70">
+        <label htmlFor="contact-message" className="mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/55">
           Message
         </label>
         <textarea
@@ -149,7 +149,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-semibold text-black shadow-[0_0_40px_rgba(168,85,247,0.35)] transition disabled:opacity-60"
+        className="flex h-13 w-full items-center justify-center rounded-full bg-[#88F9C0] text-[0.9rem] font-bold uppercase tracking-[0.08em] text-[#01010D] transition hover:shadow-[0_10px_30px_-10px_rgba(136,249,192,0.6)] disabled:opacity-60"
       >
         {state === "sending" ? "Sending..." : "Send"}
       </button>

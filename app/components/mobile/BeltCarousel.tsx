@@ -129,13 +129,13 @@ function BeltCard({ belt, delay }: { belt: Belt; delay: number }) {
   return (
     <div className="shrink-0 pr-4">
       <div
-        className="relative flex aspect-[4/5] w-[68vw] max-w-[300px] flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-[#07070c]"
+        className="relative flex aspect-[4/5] w-[68vw] max-w-[300px] flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-[#05050f]"
         style={{ backgroundImage: `radial-gradient(circle at 50% 45%, ${belt.glow}40 0%, transparent 65%)` }}
       >
         <div className="w-[92%]" style={{ filter: `drop-shadow(0 0 18px ${belt.glow}99)` }}>
           <BeltArt belt={belt} delay={delay} />
         </div>
-        <span className="absolute bottom-8 text-lg text-white/85">{belt.name}</span>
+        <span className="absolute bottom-7 left-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white/80">{belt.name}</span>
       </div>
     </div>
   );

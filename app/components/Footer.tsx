@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "../site";
+import { fontVars } from "./mobile/homeFonts";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -7,49 +8,66 @@ const LINKS = [
   { href: "/the-app", label: "The App" },
 ];
 
+const head = "text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-white/40";
+const link = "text-[0.95rem] text-white/75 transition hover:text-white";
+
 export default function Footer() {
   return (
-    <footer className="bg-black px-6 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] pt-10 text-white">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+    <footer
+      className="relative overflow-hidden bg-[#01010D] px-6 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] pt-14 text-white md:px-12"
+      style={{ ...fontVars, fontFamily: "var(--fh-sans)" }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-1/2 -right-1/4 h-[120%] w-[80%] rounded-full blur-[60px]"
+        style={{ background: "radial-gradient(closest-side, rgba(168,85,247,0.16), transparent)" }}
+      />
+      <div className="relative mx-auto max-w-[1144px] border-t border-white/10 pt-12">
+        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <Link href="/" aria-label={`${site.name} home`} className="inline-flex items-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/fightiq-transparent.png" alt={site.name} className="h-7 w-auto" />
             </Link>
-            <p className="mt-4 text-base leading-relaxed text-white/55">
-              AI breakdowns of your sparring and your next opponent. Train smart. Fight smarter.
+            <p className="mt-5 text-[0.95rem] leading-relaxed text-white/55">
+              AI breakdowns of your sparring and your next opponent.
             </p>
+            <Link
+              href="/contact?topic=launch"
+              className="mt-6 inline-flex h-11 items-center rounded-full bg-[#88F9C0] px-5 text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[#01010D]"
+            >
+              Get notified
+            </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:gap-16">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-20">
             <nav aria-label="Footer">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Explore</p>
+              <p className={head}>Explore</p>
               <ul className="mt-4 space-y-3">
                 {LINKS.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-base text-white/75 transition hover:text-white">
+                    <Link href={l.href} className={link}>
                       {l.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <a href="/contact" className="text-base text-white/75 transition hover:text-white">
+                  <a href="/contact" className={link}>
                     Contact us
                   </a>
                 </li>
               </ul>
             </nav>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Get in touch</p>
+              <p className={head}>Get in touch</p>
               <ul className="mt-4 space-y-3">
                 <li>
-                  <a href="/contact" className="text-base text-white/75 transition hover:text-white">
+                  <a href="/contact" className={link}>
                     Send a message
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${site.contactEmail}`} className="break-all text-base text-white/75 transition hover:text-white">
+                  <a href={`mailto:${site.contactEmail}`} className={link}>
                     {site.contactEmail}
                   </a>
                 </li>
@@ -58,9 +76,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 text-sm text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>{`\u00a9 2026 ${site.name}. All rights reserved.`}</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mt-14 flex flex-col gap-3 text-[0.8rem] text-white/40 md:flex-row md:items-center md:justify-between">
+          <p>{`© 2026 ${site.name}. All rights reserved.`}</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="/terms" className="transition hover:text-white">
               Terms
             </a>

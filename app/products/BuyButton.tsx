@@ -7,7 +7,7 @@ export default function BuyButton({ product }: { product: "sparring" | "opponent
     return (
       <span
         aria-disabled="true"
-        className="mt-3 flex h-14 w-full items-center justify-center rounded-full bg-white/10 text-base font-semibold text-white/50"
+        className="flex h-13 w-full items-center justify-center rounded-full bg-white/[0.06] text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-white/45"
       >
         Checkout opens at launch
       </span>
@@ -16,7 +16,7 @@ export default function BuyButton({ product }: { product: "sparring" | "opponent
   return (
     <Link
       href={`/analyze/${product}`}
-      className="mt-3 flex h-14 w-full items-center justify-center rounded-full bg-white text-base font-semibold text-black"
+      className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#88F9C0] text-[0.85rem] font-bold uppercase tracking-[0.08em] text-[#01010D] transition hover:shadow-[0_10px_30px_-10px_rgba(136,249,192,0.6)]"
     >
       Upload your footage
     </Link>
