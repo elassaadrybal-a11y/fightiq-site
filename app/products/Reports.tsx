@@ -1202,7 +1202,7 @@ export function OpponentReport({
                     aria-expanded={isOpen}
                     className="flex w-full items-center gap-4 p-5 text-left"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#7c3aed] to-[#5b21b6] font-semibold">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#7c3aed] to-[#5b21b6] font-semibold text-white">
                       {i + 1}
                     </span>
                     <span className="flex-1">
