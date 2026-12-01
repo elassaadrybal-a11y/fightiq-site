@@ -74,13 +74,27 @@ export default function FeatureRows({ rows = ROWS }: { rows?: FeatureRow[] }) {
 
               <Reveal className={`relative ${phoneRight ? "md:order-2" : "md:order-1"}`}>
                 <Glow className={`left-1/2 top-1/2 h-[90%] w-[110%] -translate-x-1/2 -translate-y-1/2`} strength={0.4} />
+                {/* Phones: straight front shot */}
+                <Image
+                  src={r.img.replace("/phone-", "/phone-front-")}
+                  alt={r.alt}
+                  width={630}
+                  height={1288}
+                  sizes="75vw"
+                  className="relative z-10 mx-auto h-auto w-[72%] max-w-[320px] md:hidden"
+                  style={{
+                    maskImage: "linear-gradient(to bottom, #000 70%, transparent 98%)",
+                    WebkitMaskImage: "linear-gradient(to bottom, #000 70%, transparent 98%)",
+                  }}
+                />
+                {/* Desktop: tilted phone (unchanged) */}
                 <Image
                   src={r.img}
                   alt={r.alt}
                   width={767}
                   height={1245}
-                  sizes="(min-width: 768px) 40vw, 85vw"
-                  className={`relative z-10 h-auto w-[82%] max-w-[440px] ${phoneRight ? "ml-auto" : "mr-auto"} md:mx-auto`}
+                  sizes="40vw"
+                  className={`relative z-10 hidden h-auto w-[82%] max-w-[440px] ${phoneRight ? "ml-auto" : "mr-auto"} md:mx-auto md:block`}
                   style={{
                     maskImage: "linear-gradient(to bottom, #000 62%, transparent 98%)",
                     WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 98%)",
