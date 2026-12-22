@@ -7,7 +7,7 @@ export default function BuyButton({ product }: { product: "sparring" | "opponent
     return (
       <span
         aria-disabled="true"
-        className="flex h-13 w-full items-center justify-center rounded-full bg-[#7C3AED]/[0.07] text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-[#2a1f45]/45"
+        className="flex h-13 w-full items-center justify-center rounded-full bg-white/[0.06] fq-dim text-[0.85rem] font-semibold uppercase tracking-[0.08em]"
       >
         Checkout opens at launch
       </span>
@@ -22,3 +22,4 @@ export default function BuyButton({ product }: { product: "sparring" | "opponent
     </Link>
   );
 }
+

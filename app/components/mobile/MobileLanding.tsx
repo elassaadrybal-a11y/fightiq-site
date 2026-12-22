@@ -18,7 +18,7 @@ const INSIDE = ["Sparring analysis", "Opponent scan", "Training log with session
 
 export default function MobileLanding() {
   return (
-    <div className="hm relative overflow-x-clip bg-transparent text-[#7C3AED]" style={fontVars}>
+    <div className="hm fq-dark relative overflow-x-clip bg-transparent fq-head" style={fontVars}>
       <style>{HOME_CSS}</style>
       <MobileHeader />
 
@@ -38,13 +38,13 @@ export default function MobileLanding() {
         <Reveal className="relative mx-auto max-w-[1240px] px-6 md:px-12">
           <Eyebrow>Coming soon</Eyebrow>
           <h2 className="mt-6 leading-[0.9]">
-            <span className="hm-d text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">Earn</span>{" "}
-            <span className="hm-s text-[clamp(2.6rem,12vw,4.5rem)] text-[#7C3AED] md:text-[clamp(3rem,4.8vw,4.8rem)]">your</span>{" "}
-            <span className="hm-d text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">
-              Belts<span className="text-[#7C3AED]">.</span>
+            <span className="hm-d fq-head text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">Earn</span>{" "}
+            <span className="hm-s text-[clamp(2.6rem,12vw,4.5rem)] fq-accent md:text-[clamp(3rem,4.8vw,4.8rem)]">your</span>{" "}
+            <span className="hm-d fq-head text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">
+              Belts<span className="fq-accent">.</span>
             </span>
           </h2>
-          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed fq-body">
             Hit milestones in your training and unlock championship belts, from gold to diamond.
           </p>
         </Reveal>
@@ -59,8 +59,8 @@ export default function MobileLanding() {
         <div className="relative mx-auto max-w-[1240px] px-6 md:px-12">
           <Reveal>
             <h2>
-              <span className="hm-d block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">One app.</span>
-              <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] text-[#7C3AED] md:text-[clamp(3rem,4.8vw,4.8rem)]">
+              <span className="hm-d fq-head block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">One app.</span>
+              <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] fq-accent md:text-[clamp(3rem,4.8vw,4.8rem)]">
                 your whole game.
               </span>
             </h2>
@@ -71,22 +71,22 @@ export default function MobileLanding() {
               {STATS.map((s, i) => (
                 <div
                   key={s.title}
-                  className={`border-t border-[#7C3AED]/17 py-8 sm:pr-8 ${i > 0 ? "sm:border-l sm:pl-8" : ""}`}
+                  className={`fq-bt py-8 sm:pr-8 ${i > 0 ? "fq-bl sm:pl-8" : ""}`}
                 >
-                  <div className="hm-d text-[6rem] leading-none text-[#7C3AED]">{s.big}</div>
-                  <div className="mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#7C3AED]">{s.title}</div>
-                  <p className="mt-3 max-w-xs text-[0.98rem] leading-relaxed text-[#2a1f45]/55">{s.body}</p>
+                  <div className="hm-d fq-accent text-[6rem] leading-none">{s.big}</div>
+                  <div className="fq-accent mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em]">{s.title}</div>
+                  <p className="mt-3 max-w-xs text-[0.98rem] leading-relaxed fq-body">{s.body}</p>
                 </div>
               ))}
             </Reveal>
 
             <Reveal>
-              <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/45">{"What's inside"}</h3>
+              <h3 className="fq-dim text-[0.7rem] font-semibold uppercase tracking-[0.22em]">{"What's inside"}</h3>
               <ul className="mt-3">
                 {INSIDE.map((item) => (
-                  <li key={item} className="flex items-center gap-4 border-b border-[#7C3AED]/17 py-3.5 text-[0.98rem] text-[#7C3AED]">
+                  <li key={item} className="fq-bb fq-text flex items-center gap-4 py-3.5 text-[0.98rem]">
                     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
-                      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#A78BFA" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     {item}
                   </li>
@@ -101,17 +101,17 @@ export default function MobileLanding() {
       <section className="relative pb-24 pt-16 md:pb-32 md:pt-24">
         <Glow className="-left-[20vw] bottom-0 h-[80vh] w-[80vw]" strength={0.35} />
         <Reveal className="relative mx-auto max-w-[1240px] px-6 md:px-12">
-          <div className="flex h-16 w-16 items-center justify-center rounded-[1.1rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-12px_rgba(124,58,237,0.35)]">
-            <Image src="/logo-small-purple.png" alt="" width={40} height={40} className="h-9 w-auto" />
+          <div className="fq-panel flex h-16 w-16 items-center justify-center rounded-[1.1rem] shadow-[0_12px_40px_-12px_rgba(124,58,237,0.6)]">
+            <Image src="/fightiq-logo.png" alt="" width={40} height={39} className="h-5 w-auto" />
           </div>
           <h2 className="mt-8 leading-[0.9]">
-            <span className="hm-d block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(5rem,8vw,8rem)]">Coming soon</span>
-            <span className="hm-s text-[clamp(2.6rem,12vw,4.5rem)] text-[#7C3AED] md:text-[clamp(3.2rem,5.2vw,5.2rem)]">to</span>{" "}
-            <span className="hm-d text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(5rem,8vw,8rem)]">
-              iPhone<span className="text-[#7C3AED]">.</span>
+            <span className="hm-d fq-head block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(5rem,8vw,8rem)]">Coming soon</span>
+            <span className="hm-s text-[clamp(2.6rem,12vw,4.5rem)] fq-accent md:text-[clamp(3.2rem,5.2vw,5.2rem)]">to</span>{" "}
+            <span className="hm-d fq-head text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(5rem,8vw,8rem)]">
+              iPhone<span className="fq-accent">.</span>
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+          <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed fq-body">
             {"Fight IQ is in the final stretch before launch. Leave your email and we'll tell you the day it lands."}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -125,3 +125,4 @@ export default function MobileLanding() {
     </div>
   );
 }
+

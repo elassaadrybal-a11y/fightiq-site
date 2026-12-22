@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { OpponentReport, SparringReport } from "./Reports";
 import BuyButton from "./BuyButton";
@@ -43,63 +44,89 @@ const PRODUCTS: Product[] = [
 function Check() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
-      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#A78BFA" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function ProductIcon({ id }: { id: ProductId }) {
+function ProductIcon({ id, size = 22 }: { id: ProductId; size?: number }) {
   if (id === "sparring") {
     return (
-      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#7C3AED" strokeWidth="1.8" />
-        <path d="M10 9.5v5l4.5-2.5z" fill="#7C3AED" />
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#A78BFA" strokeWidth="1.8" />
+        <path d="M10 9.5v5l4.5-2.5z" fill="#A78BFA" />
       </svg>
     );
   }
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="7.5" fill="none" stroke="#7C3AED" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="2.5" fill="#7C3AED" />
-      <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="#7C3AED" strokeWidth="1.8" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="7.5" fill="none" stroke="#A78BFA" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="2.5" fill="#A78BFA" />
+      <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="#A78BFA" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
 
 /* ---------- Product cards ---------- */
 
+const PHONE: Record<ProductId, { src: string; alt: string }> = {
+  sparring: { src: "/home/phone-front-sparring.webp", alt: "Fight IQ app: sparring analysis report" },
+  opponent: { src: "/home/phone-front-scanner.webp", alt: "Fight IQ app: opponent report" },
+};
+
+// Text on top, the app screen rising out of the bottom edge of the card.
 function ProductCard({ p, onSample }: { p: Product; onSample: (id: ProductId) => void }) {
+  const phone = PHONE[p.id];
   return (
-    <div
-      className="relative h-full overflow-hidden rounded-[1.75rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] p-7 md:p-9"
-      style={{ backgroundImage: `radial-gradient(70% 55% at 0% 0%, ${p.glow}30 0%, transparent 70%)` }}
-    >
+    <div className="fq-panel relative flex h-full flex-col overflow-hidden rounded-[2rem] shadow-[0_24px_64px_-28px_rgba(0,0,0,0.8)]">
       <div
-        className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#7C3AED]/14 bg-[#7C3AED]/[0.06]"
-        style={{ boxShadow: `0 0 40px ${p.glow}55` }}
-      >
-        <ProductIcon id={p.id} />
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%]"
+        style={{ background: `radial-gradient(60% 70% at 50% 100%, ${p.glow}55 0%, transparent 72%)` }}
+      />
+
+      <div className="relative z-10 p-7 pb-0 md:p-9 md:pb-0">
+        <span className="hm-eyebrow">
+          <ProductIcon id={p.id} size={16} />
+          {p.label}
+        </span>
+        <h3 className="hm-d fq-head mt-6 text-[clamp(2.4rem,9vw,3.2rem)] leading-[0.95]">{p.title}</h3>
+        <p className="fq-body mt-4 max-w-md text-[1rem] leading-relaxed">{p.text}</p>
+
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {p.points.map((pt) => (
+            <li key={pt} className="fq-text flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-2 pl-3 pr-4 text-[0.85rem]">
+              <Check />
+              {pt}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 grid gap-3 sm:grid-cols-2">
+          <BuyButton product={p.id} />
+          <button
+            type="button"
+            onClick={() => onSample(p.id)}
+            className="fq-text flex h-13 w-full items-center justify-center rounded-full border border-white/15 text-[0.85rem] font-semibold uppercase tracking-[0.08em] transition hover:bg-white/[0.06] active:bg-white/10"
+          >
+            See a sample report
+          </button>
+        </div>
       </div>
-      <p className="mt-7 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">{p.label}</p>
-      <h3 className="hm-d mt-3 text-[clamp(2.4rem,11vw,3.4rem)]">{p.title}</h3>
-      <p className="mt-4 text-[1rem] leading-relaxed text-[#2a1f45]/60">{p.text}</p>
-      <ul className="mt-6">
-        {p.points.map((pt) => (
-          <li key={pt} className="flex items-center gap-3 border-b border-[#7C3AED]/14 py-3 text-[0.98rem] text-[#7C3AED]">
-            <Check />
-            {pt}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8">
-        <BuyButton product={p.id} />
-        <button
-          type="button"
-          onClick={() => onSample(p.id)}
-          className="mt-3 flex h-13 w-full items-center justify-center rounded-full border border-[#7C3AED]/21 text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-[#7C3AED] transition hover:bg-[#7C3AED]/[0.07] active:bg-[#7C3AED]/10"
-        >
-          See a sample report
-        </button>
+
+      <div className="relative -mt-2 flex flex-1 items-end justify-center overflow-hidden pt-4">
+        <Image
+          src={phone.src}
+          alt={phone.alt}
+          width={630}
+          height={1288}
+          sizes="(max-width: 768px) 60vw, 300px"
+          className="relative z-10 h-auto w-[64%] max-w-[330px] translate-y-[12%]"
+          style={{
+            maskImage: "linear-gradient(to bottom, #000 62%, transparent 96%)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 96%)",
+          }}
+        />
       </div>
     </div>
   );
@@ -111,9 +138,9 @@ function ReportPreview({ children }: { children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <div className="relative">
-      <div className={expanded ? "" : "max-h-[1100px] overflow-hidden"}>{children}</div>
+      <div className={`fq-report ${expanded ? "" : "max-h-[1100px] overflow-hidden"}`}>{children}</div>
       {!expanded && (
-        <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-b from-transparent to-[#F5F5F5] pb-2">
+        <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-linear-to-b from-transparent to-[#07050f] pb-2">
           <button type="button" onClick={() => setExpanded(true)} className="hm-btn">
             Show the full report
           </button>
@@ -134,7 +161,7 @@ export default function ProductsView() {
   };
 
   return (
-    <PageShell>
+    <PageShell dark>
       <PageHero
         eyebrow="Products"
         title={
@@ -158,7 +185,7 @@ export default function ProductsView() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 max-w-md text-sm leading-relaxed text-[#2a1f45]/40">
+        <p className="fq-dim mt-6 max-w-md text-sm leading-relaxed">
           Reports are generated by AI from your footage. They support your training and do not replace a qualified coach.
         </p>
       </section>
@@ -170,13 +197,13 @@ export default function ProductsView() {
           <h2 className="mt-6 leading-[0.9]">
             <D className={H2_BIG}>The full</D> <S className={H2_SMALL}>report.</S>
           </h2>
-          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+          <p className="fq-body mt-5 max-w-md text-[1.02rem] leading-relaxed">
             An example of each report, shown exactly as it appears in the app.
           </p>
         </Reveal>
 
         <div className="mt-10 max-w-xl">
-          <div className="flex w-full max-w-sm rounded-full border border-[#7C3AED]/14 bg-[#7C3AED]/[0.06] p-1" role="tablist">
+          <div className="fq-panel flex w-full max-w-sm rounded-full p-1" role="tablist">
             {PRODUCTS.map((p) => (
               <button
                 key={p.id}
@@ -185,7 +212,7 @@ export default function ProductsView() {
                 aria-selected={tab === p.id}
                 onClick={() => setTab(p.id)}
                 className={`flex-1 rounded-full py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition ${
-                  tab === p.id ? "bg-[#7C3AED] text-white" : "text-[#2a1f45]/60"
+                  tab === p.id ? "bg-[#7C3AED] text-white" : "fq-body"
                 }`}
               >
                 {p.label}
@@ -208,7 +235,7 @@ export default function ProductsView() {
               You are<Dot />
             </D>
           </h2>
-          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+          <p className="fq-body mt-5 max-w-md text-[1.02rem] leading-relaxed">
             {CHECKOUT_OPEN
               ? "Upload your footage, check out, and get your full report. Got a question first? Send us a message."
               : "Got a question about the reports? Send us a message."}
@@ -221,7 +248,7 @@ export default function ProductsView() {
                 </Link>
                 <Link
                   href="/analyze/opponent"
-                  className="inline-flex h-13 items-center rounded-full border border-[#7C3AED]/21 px-6 text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-[#7C3AED] transition hover:bg-[#7C3AED]/[0.07]"
+                  className="fq-text inline-flex h-13 items-center rounded-full border border-white/15 px-6 text-[0.85rem] font-semibold uppercase tracking-[0.08em] transition hover:bg-white/[0.06]"
                 >
                   Scan an opponent
                 </Link>
@@ -236,3 +263,4 @@ export default function ProductsView() {
     </PageShell>
   );
 }
+

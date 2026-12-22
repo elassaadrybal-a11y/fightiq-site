@@ -90,3 +90,61 @@ body {
     padding: 1.5rem 1.25rem;
   }
 }
+
+/* ---- Theme tokens. Light is the default; pages with a .fq-dark wrapper switch the whole page (body, header, footer) to the app look. ---- */
+:root {
+  --fq-head: #7C3AED;
+  --fq-text: #2a1f45;
+  --fq-body: rgba(42, 31, 69, 0.6);
+  --fq-dim: rgba(42, 31, 69, 0.4);
+  --fq-line: rgba(124, 58, 237, 0.16);
+  --fq-accent: #7C3AED;
+  --fq-accent-text: #7C3AED;
+  --fq-panel: rgba(255, 255, 255, 0.75);
+  --fq-panel-line: rgba(124, 58, 237, 0.14);
+  --fq-eb-line: rgba(124, 58, 237, 0.18);
+  --fq-eb-text: #7C3AED;
+  --fq-eb-bg: rgba(124, 58, 237, 0.07);
+  --fq-glow-o: 1;
+}
+body:has(.fq-dark) {
+  --fq-head: #ffffff;
+  --fq-text: #EDE9FE;
+  --fq-body: rgba(237, 233, 254, 0.62);
+  --fq-dim: rgba(237, 233, 254, 0.4);
+  --fq-line: rgba(255, 255, 255, 0.09);
+  --fq-accent: #8B5CF6;
+  --fq-accent-text: #A78BFA;
+  --fq-panel: rgba(16, 12, 32, 0.72);
+  --fq-panel-line: rgba(255, 255, 255, 0.1);
+  --fq-eb-line: rgba(255, 255, 255, 0.1);
+  --fq-eb-text: rgba(237, 233, 254, 0.72);
+  --fq-eb-bg: rgba(139, 92, 246, 0.1);
+  --fq-glow-o: 2.2;
+  background-color: #07050f;
+  background-image: none;
+  color: #EDE9FE;
+}
+html:has(.fq-dark) { color-scheme: dark; background: #07050f; }
+.fq-head { color: var(--fq-head); }
+.fq-text { color: var(--fq-text); }
+.fq-body { color: var(--fq-body); }
+.fq-dim { color: var(--fq-dim); }
+.fq-accent { color: var(--fq-accent-text); }
+.fq-bt { border-top: 1px solid var(--fq-line); }
+.fq-bb { border-bottom: 1px solid var(--fq-line); }
+.fq-bl { border-left: 1px solid var(--fq-line); }
+.fq-panel { background: var(--fq-panel); border: 1px solid var(--fq-panel-line); }
+body:has(.fq-dark) .fq-logo { filter: brightness(1.35) saturate(0.9); }
+
+/* ---- Sample reports on dark pages: recolour the light report by class, only inside .fq-report ---- */
+.fq-report [class~="text-[#7C3AED]"], .fq-report [class~="text-[#7c3aed]"] { color: var(--fq-text); }
+.fq-report [class*="text-[#2a1f45]"] { color: var(--fq-body); }
+.fq-report [class*="text-[#7C3AED]/"], .fq-report [class*="text-[#7c3aed]/"] { color: rgba(167, 139, 250, 0.75); }
+.fq-report [class~="text-[#8b5cf6]"] { color: #A78BFA; }
+.fq-report [class~="text-[#be123c]"] { color: #fb7185; }
+.fq-report [class~="bg-white"] { background-color: rgba(18, 13, 36, 0.78); }
+.fq-report [class*="bg-[#7C3AED]/"], .fq-report [class*="bg-[#7c3aed]/"] { background-color: rgba(139, 92, 246, 0.12); }
+.fq-report [class*="border-[#7C3AED]"], .fq-report [class*="border-[#7c3aed]"] { border-color: rgba(255, 255, 255, 0.1); }
+.fq-report circle[stroke="rgba(124,58,237,0.1)"] { stroke: rgba(255, 255, 255, 0.1); }
+.fq-report [class*="bg-[#7C3AED]/"] [class*="bg-[#7C3AED]/"] { background-color: rgba(139, 92, 246, 0.16); }

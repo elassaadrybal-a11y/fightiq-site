@@ -17,24 +17,8 @@ export type FeatureRow = {
 };
 
 // Each picture is pre-rendered leaning one way: even rows lean right (phone on the right),
-// odd rows lean left (phone on the left). Keep that order when adding rows.
+// odd rows lean left (phone on the left). Order: home, sparring (L), scanner (R), ranks (L).
 const ROWS: FeatureRow[] = [
-  {
-    label: "Sparring Analysis",
-    big: "Every round",
-    small: "broken down.",
-    body: "Upload your sparring and get a coach-level report: your strengths, the mistakes you keep repeating, key moments and drills to fix them.",
-    img: "/home/phone-sparring.webp",
-    alt: "Fight IQ app: upload sparring screen",
-  },
-  {
-    label: "Opponent Scanner",
-    big: "Know them",
-    small: "before the bell.",
-    body: "Upload footage of your next opponent. Fight IQ maps their habits and openings, then hands you a game plan to beat them.",
-    img: "/home/phone-scanner.webp",
-    alt: "Fight IQ app: opponent scanner screen",
-  },
   {
     label: "Training Score",
     big: "Progress",
@@ -42,6 +26,22 @@ const ROWS: FeatureRow[] = [
     body: "Log every session and watch your score climb week by week, with an AI insight on what to work on next.",
     img: "/home/phone-score.webp",
     alt: "Fight IQ app: home screen with training score",
+  },
+  {
+    label: "Sparring Analysis",
+    big: "Every round",
+    small: "broken down.",
+    body: "Upload your sparring and get a coach-level report: your strengths, the mistakes you keep repeating, key moments and drills to fix them.",
+    img: "/home/phone-sparring.webp",
+    alt: "Fight IQ app: sparring analysis report with fight rating",
+  },
+  {
+    label: "Opponent Scanner",
+    big: "Know them",
+    small: "before the bell.",
+    body: "Upload footage of your next opponent. Fight IQ maps their habits and openings, then hands you a game plan to beat them.",
+    img: "/home/phone-scanner.webp",
+    alt: "Fight IQ app: opponent report with distance preferences and combos",
   },
   {
     label: "Team Leaderboards",
@@ -64,12 +64,12 @@ export default function FeatureRows({ rows = ROWS }: { rows?: FeatureRow[] }) {
               <Reveal className={`relative z-10 ${phoneRight ? "md:order-1" : "md:order-2"}`}>
                 <Eyebrow>{r.label}</Eyebrow>
                 <h2 className="mt-6">
-                  <span className="hm-d block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">{r.big}</span>
-                  <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] text-[#7C3AED] md:text-[clamp(3rem,4.8vw,4.8rem)]">
+                  <span className="hm-d fq-head block text-[clamp(3.6rem,17vw,6.5rem)] md:text-[clamp(4.5rem,7vw,7rem)]">{r.big}</span>
+                  <span className="hm-s mt-1 block text-[clamp(2.6rem,12vw,4.5rem)] fq-accent md:text-[clamp(3rem,4.8vw,4.8rem)]">
                     {r.small}
                   </span>
                 </h2>
-                <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">{r.body}</p>
+                <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed fq-body">{r.body}</p>
               </Reveal>
 
               <Reveal className={`relative ${phoneRight ? "md:order-2" : "md:order-1"}`}>

@@ -11,3 +11,4 @@ export const fontVars = {
   "--fh-serif": serif.style.fontFamily,
   "--fh-sans": sans.style.fontFamily,
 } as React.CSSProperties;
+

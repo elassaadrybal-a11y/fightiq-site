@@ -4,24 +4,8 @@ import Link from "next/link";
 import FeatureRows, { type FeatureRow } from "../components/mobile/FeatureRows";
 import { D, Dot, Glow, H1_BIG, H1_SMALL, H2_BIG, H2_SMALL, NotifyButton, PageHero, PageShell, Reveal, S } from "../components/mobile/homeUi";
 
-// Phone pictures lean right on even rows and left on odd rows (see FeatureRows)
+// Phone pictures lean right on even rows and left on odd rows (see FeatureRows). Order: home, sparring, scanner, ranks, timeline.
 const SCREENS: FeatureRow[] = [
-  {
-    label: "Sparring Analysis",
-    big: "Every round",
-    small: "broken down.",
-    body: "Upload a spar and get a coach-style breakdown of your strengths, habits and mistakes.",
-    img: "/home/phone-sparring.webp",
-    alt: "Fight IQ app: upload sparring screen",
-  },
-  {
-    label: "Opponent Scanner",
-    big: "Know them",
-    small: "before the bell.",
-    body: "Upload your next opponent's footage and get a scouting report you can train against.",
-    img: "/home/phone-scanner.webp",
-    alt: "Fight IQ app: opponent scanner screen",
-  },
   {
     label: "Dashboard",
     big: "Your training",
@@ -29,6 +13,22 @@ const SCREENS: FeatureRow[] = [
     body: "Log sessions and see the score for each one, so you know whether the work is adding up.",
     img: "/home/phone-score.webp",
     alt: "Fight IQ app: dashboard with training score",
+  },
+  {
+    label: "Sparring Analysis",
+    big: "Every round",
+    small: "broken down.",
+    body: "Upload a spar and get a coach-style breakdown of your strengths, habits and mistakes.",
+    img: "/home/phone-sparring.webp",
+    alt: "Fight IQ app: sparring analysis report with fight rating",
+  },
+  {
+    label: "Opponent Scanner",
+    big: "Know them",
+    small: "before the bell.",
+    body: "Upload your next opponent's footage and get a scouting report you can train against.",
+    img: "/home/phone-scanner.webp",
+    alt: "Fight IQ app: opponent report with distance preferences and combos",
   },
   {
     label: "Leaderboard Teams",
@@ -39,18 +39,18 @@ const SCREENS: FeatureRow[] = [
     alt: "Fight IQ app: team leaderboard screen",
   },
   {
-    label: "Profile",
-    big: "Your game",
-    small: "in one place.",
-    body: "Your history, scores and reports live together, so you can follow your progress.",
+    label: "Timeline",
+    big: "See how",
+    small: "far you've come.",
+    body: "Every training session, sparring report and opponent scan lives in one timeline, so you can follow your progress.",
     img: "/home/phone-profile.webp",
-    alt: "Fight IQ app: profile screen",
+    alt: "Fight IQ app: timeline of training sessions, sparring and scans",
   },
 ];
 
 export default function AppView() {
   return (
-    <PageShell>
+    <PageShell dark>
       <PageHero
         eyebrow="The App"
         title={
@@ -82,7 +82,7 @@ export default function AppView() {
               iPhone<Dot />
             </D>
           </h2>
-          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+          <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed fq-body">
             {"Leave your email and we'll tell you the day Fight IQ lands on the App Store."}
           </p>
           <div className="mt-8">
