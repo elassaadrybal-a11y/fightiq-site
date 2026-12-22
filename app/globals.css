@@ -148,3 +148,11 @@ body:has(.fq-dark) .fq-logo { filter: brightness(1.35) saturate(0.9); }
 .fq-report [class*="border-[#7C3AED]"], .fq-report [class*="border-[#7c3aed]"] { border-color: rgba(255, 255, 255, 0.1); }
 .fq-report circle[stroke="rgba(124,58,237,0.1)"] { stroke: rgba(255, 255, 255, 0.1); }
 .fq-report [class*="bg-[#7C3AED]/"] [class*="bg-[#7C3AED]/"] { background-color: rgba(139, 92, 246, 0.16); }
+
+/* Light surfaces inside the sample reports (inner cards, drill cards): same dark tint as the other report panels */
+.fq-report :is(
+  [class*="bg-[#faf8ff" i], [class*="bg-[#f8f5ff" i], [class*="bg-[#f5f3ff" i], [class*="bg-[#faf5ff" i],
+  [class*="bg-[#fbf9ff" i], [class*="bg-[#fdfcff" i], [class*="bg-[#f3e8ff" i], [class*="bg-[#ede9fe" i],
+  [class*="bg-[#f5f5f5" i], [class*="bg-[#fff" i], [class*="bg-white/" i], [class*="bg-violet-" i], [class*="bg-purple-" i]
+) { background-color: rgba(139, 92, 246, 0.1); }
+.fq-report :is([style*="faf8ff" i], [style*="f8f5ff" i], [style*="f5f3ff" i], [style*="#fff" i], [style*="white" i]) { background-color: rgba(139, 92, 246, 0.1) !important; }

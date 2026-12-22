@@ -13,7 +13,7 @@ const LABELS: Record<string, string> = { sparring: "Sparring Analysis", opponent
 
 // Printing: hide the site header and buttons, keep the dark colours, no page margins
 const PRINT_CSS =
-  "@media print{@page{margin:0}html,body,main{background:#F5F5F5!important}header,footer,.fiq-noprint{display:none!important}main{padding:0!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}";
+  "@media print{@page{margin:0}html,body,main{background:#07050f!important}header,footer,.fiq-noprint{display:none!important}main{padding:0!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}";
 
 // Three-line headline: BIG / italic + BIG.
 function Title({ top, small, bottom }: { top: string; small: string; bottom: string }) {
@@ -30,10 +30,10 @@ function Title({ top, small, bottom }: { top: string; small: string; bottom: str
 }
 
 function Lead({ children }: { children: ReactNode }) {
-  return <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">{children}</p>;
+  return <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed fq-body">{children}</p>;
 }
 
-const CARD = "rounded-[1.75rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] p-6 md:p-8";
+const CARD = "rounded-[1.75rem] fq-panel p-6 md:p-8";
 
 function FullReport({ order }: { order: PublicOrder }) {
   const [shareLabel, setShareLabel] = useState("Share Report");
@@ -81,7 +81,7 @@ function FullReport({ order }: { order: PublicOrder }) {
           <Lead>Your report stays at this link. Bookmark it to come back any time, or save it as a PDF.</Lead>
         </div>
       </div>
-      <div className="-mx-6 sm:mx-0">
+      <div className="fq-report -mx-6 sm:mx-0">
         {isOpponent ? (
           <OpponentReport data={toOpponentData(order.report, order.personDescription, order.completedAt)} actions={actions} edge />
         ) : (
@@ -138,12 +138,12 @@ export default function OrderView({ initial }: { initial: PublicOrder }) {
         </Reveal>
         <Reveal>
           <div className={CARD}>
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">{label}</p>
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] fq-dim">{label}</p>
             <p className="hm-d mt-3 text-[4.5rem] leading-none">{REPORT_PRICE}</p>
-            <p className="mt-2 text-sm text-[#2a1f45]/50">One-time payment for this report</p>
-            <div className="my-6 h-px bg-[#7C3AED]/10" />
+            <p className="mt-2 text-sm fq-dim">One-time payment for this report</p>
+            <div className="my-6 h-px bg-white/10" />
             <GetReportButton orderId={order.id} />
-            <p className="mt-4 text-sm leading-relaxed text-[#2a1f45]/45">
+            <p className="mt-4 text-sm leading-relaxed fq-dim">
               {"If you don't continue, the footage is deleted automatically within 24 hours."}
             </p>
           </div>
@@ -166,19 +166,19 @@ export default function OrderView({ initial }: { initial: PublicOrder }) {
         <Reveal>
           <div className={CARD}>
             <div className="flex items-end justify-between">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">{label}</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] fq-dim">{label}</p>
               <p className="hm-d text-[3rem] leading-none">{`${pct}%`}</p>
             </div>
-            <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[#7C3AED]/10">
-              <div className="h-full rounded-full bg-[#7C3AED] transition-all duration-700" style={{ width: `${pct}%` }} />
+            <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-[#8B5CF6] transition-all duration-700" style={{ width: `${pct}%` }} />
             </div>
             <ul className="mt-6">
               {["Footage received", "Watching every round", "Writing your report"].map((step, i) => {
                 const done = pct >= [20, 45, 80][i];
                 return (
-                  <li key={step} className="flex items-center gap-3 border-b border-[#7C3AED]/14 py-3 text-[0.95rem]">
-                    <span className={`h-2 w-2 rounded-full ${done ? "bg-[#7C3AED]" : "bg-white/20"}`} />
-                    <span className={done ? "text-[#7C3AED]" : "text-[#2a1f45]/45"}>{step}</span>
+                  <li key={step} className="flex items-center gap-3 fq-bb py-3 text-[0.95rem]">
+                    <span className={`h-2 w-2 rounded-full ${done ? "bg-[#8B5CF6]" : "bg-white/20"}`} />
+                    <span className={done ? "fq-head" : "fq-dim"}>{step}</span>
                   </li>
                 );
               })}
@@ -204,3 +204,4 @@ export default function OrderView({ initial }: { initial: PublicOrder }) {
     </Reveal>
   );
 }
+

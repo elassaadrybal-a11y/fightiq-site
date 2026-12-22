@@ -26,21 +26,21 @@ export default function GetReportButton({ orderId }: { orderId: string }) {
 
   return (
     <>
-      <label className="mb-5 flex items-start gap-3 text-left text-sm leading-relaxed text-[#2a1f45]/60">
+      <label className="mb-5 flex items-start gap-3 text-left text-sm leading-relaxed fq-body">
         <input
           type="checkbox"
           checked={agreed}
           disabled={state === "loading"}
           onChange={(e) => setAgreed(e.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 accent-[#7C3AED]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#8B5CF6]"
         />
         <span>
           I agree to the{" "}
-          <a href="/terms" target="_blank" className="text-[#7C3AED] underline underline-offset-2">
+          <a href="/terms" target="_blank" className="fq-accent underline underline-offset-2">
             Terms
           </a>{" "}
           and{" "}
-          <a href="/refunds" target="_blank" className="text-[#7C3AED] underline underline-offset-2">
+          <a href="/refunds" target="_blank" className="fq-accent underline underline-offset-2">
             Refund Policy
           </a>
           . I ask for my analysis to start straight after payment, and I understand I lose my right of withdrawal once it has started.
@@ -54,7 +54,8 @@ export default function GetReportButton({ orderId }: { orderId: string }) {
       >
         {state === "loading" ? "Opening checkout..." : `Get your report \u00b7 ${REPORT_PRICE}`}
       </button>
-      {state === "error" && <p className="mt-3 text-sm text-red-600">{"Checkout couldn't open. Try again in a moment."}</p>}
+      {state === "error" && <p className="mt-3 text-sm text-red-400">{"Checkout couldn't open. Try again in a moment."}</p>}
     </>
   );
 }
+

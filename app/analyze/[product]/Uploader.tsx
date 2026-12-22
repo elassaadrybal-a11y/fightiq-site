@@ -93,14 +93,14 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
             <Dot />
           </D>
         </h1>
-        <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-[#2a1f45]/60">
+        <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed fq-body">
           {"Upload first, pay only when you're happy to get the report."}
         </p>
         <ol className="mt-10 max-w-sm">
           {STEPS.map((step, i) => (
-            <li key={step} className="flex items-center gap-4 border-b border-[#7C3AED]/17 py-3.5">
-              <span className="hm-d w-6 text-[1.4rem] text-[#7C3AED]">{i + 1}</span>
-              <span className="text-[0.95rem] text-[#2a1f45]/80">{step}</span>
+            <li key={step} className="flex items-center gap-4 fq-bb py-3.5">
+              <span className="hm-d w-6 text-[1.4rem] fq-accent">{i + 1}</span>
+              <span className="text-[0.95rem] fq-body">{step}</span>
             </li>
           ))}
         </ol>
@@ -110,10 +110,10 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
       </Reveal>
 
       <Reveal>
-        <div className="space-y-6 rounded-[1.75rem] border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] p-6 md:p-8">
+        <div className="space-y-6 rounded-[1.75rem] fq-panel p-6 md:p-8">
           <label
             className={`flex min-h-44 cursor-pointer flex-col items-start justify-center rounded-3xl border border-dashed p-6 transition ${
-              file ? "border-[#7C3AED]/50 bg-[#7C3AED]/[0.04]" : "border-[#7C3AED]/28 hover:border-[#7C3AED]/56"
+              file ? "border-[#8B5CF6]/60 bg-[#8B5CF6]/[0.08]" : "border-white/20 hover:border-[#8B5CF6]/60"
             }`}
           >
             <input
@@ -127,7 +127,7 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
               }}
             />
             <span
-              className={`flex h-11 w-11 items-center justify-center rounded-full ${file ? "bg-[#7C3AED] text-white" : "bg-[#7C3AED]/[0.07] text-[#7C3AED]"}`}
+              className={`flex h-11 w-11 items-center justify-center rounded-full ${file ? "bg-[#8B5CF6] text-white" : "bg-white/[0.07] fq-accent"}`}
             >
               {file ? (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -142,18 +142,18 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
             {file ? (
               <>
                 <span className="mt-4 break-all text-base font-semibold">{file.name}</span>
-                <span className="mt-1 text-sm text-[#2a1f45]/50">{`${(file.size / (1024 * 1024)).toFixed(0)} MB · tap to change`}</span>
+                <span className="mt-1 text-sm fq-dim">{`${(file.size / (1024 * 1024)).toFixed(0)} MB · tap to change`}</span>
               </>
             ) : (
               <>
                 <span className="mt-4 text-base font-semibold">Choose a video</span>
-                <span className="mt-1 text-sm text-[#2a1f45]/50">A few rounds is plenty. Up to 500 MB.</span>
+                <span className="mt-1 text-sm fq-dim">A few rounds is plenty. Up to 500 MB.</span>
               </>
             )}
           </label>
 
           <div>
-            <label htmlFor="desc" className="block text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#2a1f45]/55">
+            <label htmlFor="desc" className="block text-[0.7rem] font-semibold uppercase tracking-[0.22em] fq-dim">
               {copy.question}
             </label>
             <input
@@ -164,17 +164,17 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
               disabled={uploading}
               onChange={(e) => setDesc(e.target.value)}
               placeholder={copy.placeholder}
-              className="mt-2 w-full rounded-2xl border border-[#7C3AED]/14 bg-white shadow-[0_12px_32px_-16px_rgba(60,30,120,0.18)] px-4 py-3.5 text-base text-[#7C3AED] placeholder:text-[#2a1f45]/30 focus:border-[#a855f7]/70 focus:outline-none"
+              className="mt-2 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base fq-head placeholder:text-white/30 focus:border-[#8B5CF6]/70 focus:outline-none"
             />
           </div>
 
-          <label className="flex items-start gap-3 text-sm leading-relaxed text-[#2a1f45]/60">
+          <label className="flex items-start gap-3 text-sm leading-relaxed fq-body">
             <input
               type="checkbox"
               checked={consent}
               disabled={uploading}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#7C3AED]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#8B5CF6]"
             />
             <span>
               I have permission from the people in this video to upload it. The footage is deleted once the report is made, or after 24 hours if
@@ -184,14 +184,14 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
 
           {uploading ? (
             <div>
-              <div className="flex justify-between text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#2a1f45]/70">
+              <div className="flex justify-between text-[0.75rem] font-semibold uppercase tracking-[0.18em] fq-body">
                 <span>Uploading</span>
                 <span>{pct}%</span>
               </div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#7C3AED]/10">
-                <div className="h-full rounded-full bg-[#7C3AED] transition-all" style={{ width: `${pct}%` }} />
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-[#8B5CF6] transition-all" style={{ width: `${pct}%` }} />
               </div>
-              <p className="mt-3 text-sm text-[#2a1f45]/50">Keep this page open until it finishes.</p>
+              <p className="mt-3 text-sm fq-dim">Keep this page open until it finishes.</p>
             </div>
           ) : (
             <button
@@ -204,9 +204,10 @@ export default function Uploader({ product }: { product: "sparring" | "opponent"
             </button>
           )}
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red-400">{error}</p>}
         </div>
       </Reveal>
     </div>
   );
 }
+
